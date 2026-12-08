@@ -318,6 +318,21 @@ Second audit: `pixeltowing.com-audit/2026-11-13/` (local only, not in git).
 - **Retired share image:** `/social-preview.jpg` (the share image until
   2026-09-30) now 301s to `/og-default.jpg`, so old link previews show an image.
   The list is `RETIRED_FILE_REDIRECTS` in `routes.ts`, checked at build time.
+- [x] **Live on 2026-12-08** (deploy of PR #4; PRs #1–#3 never deployed, see
+  "Build and serve").
+  - Cloudflare was purged.
+  - Checked live:
+    - the CSP is enforced, with no violations on the console or in the logs;
+    - `/social-preview.jpg` 301s;
+    - `call_tap` lines arrive.
+  - IndexNow accepted the six changed pages.
+  - Search Console → Request indexing done for the same six pages:
+    - `/tow-cost-calculator`
+    - `/accident-recovery`
+    - `/blog/ontario-towing-laws-driver-rights`
+    - `/services`
+    - `/locations`
+    - `/blog/dead-battery-vs-bad-alternator`
 
 ## Cloudflare settings (2026-12-08)
 - **HTML is cached at the edge.** Cache Rule "Cache pages, follow origin
@@ -339,8 +354,11 @@ Second audit: `pixeltowing.com-audit/2026-11-13/` (local only, not in git).
   proxied domains: Railway can't always renew a certificate for the custom
   domain and falls back to `*.up.railway.app`, which strict mode rejects
   (error 526).
-- **Crawler Hints: off.** Turning it on accepts Cloudflare's supplemental terms
-  for the feature; that is the owner's call.
+- **Crawler Hints: on** (2026-12-08, with the owner's OK; it accepts
+  Cloudflare's supplemental terms for the feature). When pages change,
+  Cloudflare tells IndexNow search engines (Bing and others) for us. Keep
+  running `npm run indexnow` after deploys anyway: the edge only learns about
+  a change when the changed page is fetched through it.
 - Checked and left as is:
   - no AI crawler is blocked;
   - Bot Fight Mode, AI Labyrinth, Rocket Loader and Email Obfuscation are off;

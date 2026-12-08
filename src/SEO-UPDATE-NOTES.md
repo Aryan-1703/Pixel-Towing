@@ -26,6 +26,13 @@ _Last updated: September 30, 2026 (production SEO pass)._
      scripts unless they are approved. Puppeteer's own Chrome download is one of
      them, and a skipped download failed the 2026-12-08 deploy.
    - When the browser is already cached, the step takes about a second.
+   - `.puppeteerrc.cjs` puts that browser in the OS temp folder
+     (`pixel-towing-puppeteer`), not in `~/.cache/puppeteer`.
+     - Railway's build cache kept a half-installed Chrome folder there, and
+       Puppeteer won't install over one.
+     - A build's temp folder starts empty and isn't deployed.
+   - If a local build fails with "folder exists but the executable is missing",
+     delete that temp folder.
 3. `server.mjs` (Railway start command) — 200 for prerendered pages, real HTTP
    301 for `routes.ts` redirects, trailing slashes, `www.` and `http://`, and real
    HTTP 404 (serving `dist/404.html`) for everything else. `.htaccess` is gone:

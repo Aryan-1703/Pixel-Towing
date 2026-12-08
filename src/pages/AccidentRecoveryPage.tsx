@@ -20,7 +20,14 @@ import { IMAGES } from "../assets/images";
 import { BUSINESS, BUSINESS_REF, DISPATCH_MESSAGE, absoluteUrl } from "../content/site";
 import { SERVICE_AREAS, areaServedSchema } from "../content/cities";
 import { TOW_COST_CALCULATOR_PATH } from "../content/routes";
-import { ACCIDENT_TOW_RATE, formatCad } from "../content/rates";
+// The price block and the FAQ share ACCIDENT_COST_* with the calculator, so the answers can't drift apart.
+import {
+	ACCIDENT_COST_ANSWER,
+	ACCIDENT_COST_QUESTION,
+	BRAMPTON_RATES_ANSWER,
+	BRAMPTON_TOWING_CHANGE_LABEL,
+	BRAMPTON_TOWING_CHANGE_URL,
+} from "../content/rates";
 import { renderInline } from "../utils/renderInline";
 
 const PAGE_URL = absoluteUrl("/accident-recovery");
@@ -129,8 +136,12 @@ const FAQS = [
 		a: "Outside Ontario's restricted highway tow zones, you do — unless police or another authorized official order the tow: an operator needs your consent before towing and must disclose its maximum rate schedule. On tow-zone sections of Highways 400, 401, 403, 404, 409, 410 and 427 and the QEW, only the ministry's contracted operator can tow you off the highway; once you're outside the zone you can choose the next tow company and destination.",
 	},
 	{
-		q: "How much does an accident tow cost?",
-		a: `Our accident tow hook-up in ${ACCIDENT_TOW_RATE.area} is ${formatCad(ACCIDENT_TOW_RATE.hookup)}. Insurance usually covers it if you have collision and comprehensive coverage, or if you're not at fault, even with third-party liability only. If you're at fault with third-party liability only, we quote you a separate price. Nothing is final until we confirm the price and your coverage by phone. [See all our towing rates](${TOW_COST_CALCULATOR_PATH}).`,
+		q: ACCIDENT_COST_QUESTION,
+		a: `${ACCIDENT_COST_ANSWER} [See all our towing rates](${TOW_COST_CALCULATOR_PATH}).`,
+	},
+	{
+		q: "Does the City of Brampton still set tow rates?",
+		a: `${BRAMPTON_RATES_ANSWER} Source: [${BRAMPTON_TOWING_CHANGE_LABEL}](${BRAMPTON_TOWING_CHANGE_URL}).`,
 	},
 	{
 		q: "Do I have to use my insurance company's preferred shop?",
@@ -227,11 +238,33 @@ const Hero = () => (
 	</section>
 );
 
+/** Visible answer to the page's main price question, near the top for searchers and AI answers. */
+const CostSection = () => (
+	<section className="py-5 bg-light">
+		<Container>
+			<Row className="justify-content-center">
+				<Col lg={9}>
+					<Card className="border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+						<h2 className="h3 fw-bold mb-3 d-flex align-items-center gap-2">
+							<DollarSign size={24} className="text-success flex-shrink-0" aria-hidden="true" />
+							{ACCIDENT_COST_QUESTION}
+						</h2>
+						<p className="text-secondary lh-lg mb-3">{ACCIDENT_COST_ANSWER}</p>
+						<Link to={TOW_COST_CALCULATOR_PATH} className="fw-medium">
+							See all our towing rates and get an estimate →
+						</Link>
+					</Card>
+				</Col>
+			</Row>
+		</Container>
+	</section>
+);
+
 const AdvantagesSection = () => (
 	<section className="py-5 bg-white">
 		<Container>
 			<div className="text-center mb-5">
-				<h2 className="display-5 fw-bold">More Than a Tow — If You Want It</h2>
+				<h2 className="display-5 fw-bold">What Else Can We Help With, Besides the Tow?</h2>
 				<p className="lead text-muted mx-auto" style={{ maxWidth: "640px" }}>
 					Every option below is your choice. You can use us for the tow only.
 				</p>
@@ -283,7 +316,7 @@ const RightsSection = () => (
 					<Badge bg="warning" text="dark" className="rounded-pill mb-3">
 						Ontario rules
 					</Badge>
-					<h2 className="display-6 fw-bold text-white mb-4">Four Separate Sets of Rules</h2>
+					<h2 className="display-6 fw-bold text-white mb-4">Which Ontario Rules Apply After an Accident?</h2>
 					<div className="d-flex flex-column gap-3">
 						{RIGHTS.map(right => (
 							<div key={right.title} className="d-flex align-items-start gap-3">
@@ -352,7 +385,7 @@ const ProcessSection = () => (
 	<section className="py-5 bg-light">
 		<Container>
 			<div className="text-center mb-5">
-				<h2 className="display-6 fw-bold">How It Works</h2>
+				<h2 className="display-6 fw-bold">How Does Accident Towing Work?</h2>
 			</div>
 			<Row xs={1} md={2} lg={4} className="g-4">
 				{PROCESS_STEPS.map(step => (
@@ -420,7 +453,7 @@ const AreasAndCta = () => (
 				<p className="lead text-white-50 mb-4 mx-auto" style={{ maxWidth: "580px" }}>
 					{DISPATCH_MESSAGE.full}
 				</p>
-				<Button href={BUSINESS.phoneHref} variant="warning" size="lg" className="fw-bold rounded-pill px-5 py-3 shadow-lg text-dark">
+				<Button href={BUSINESS.phoneHref} data-cta="accident-bottom-call" variant="warning" size="lg" className="fw-bold rounded-pill px-5 py-3 shadow-lg text-dark">
 					<Phone size={22} className="me-2" />
 					Call {BUSINESS.phoneDisplay}
 				</Button>
@@ -447,6 +480,7 @@ const AccidentRecoveryPage = () => (
 			trail={[{ name: "Home", to: "/" }, { name: "Services", to: "/services" }, { name: "Accident Recovery" }]}
 			currentUrl={PAGE_URL}
 		/>
+		<CostSection />
 		<AdvantagesSection />
 		<RightsSection />
 		<DisclosureSection />

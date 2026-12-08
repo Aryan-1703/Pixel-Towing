@@ -25,11 +25,20 @@ export interface SiteRoute {
 
 export const TOW_COST_CALCULATOR_PATH = "/tow-cost-calculator";
 
+/**
+ * Every city page renders through LocationPage.tsx, so a content change there
+ * (2026-11-15: the rates line linking the calculator) dates all of them.
+ */
+const LOCATION_TEMPLATE_LASTMOD = "2026-11-15";
+
+/** Later of two ISO dates (YYYY-MM-DD strings sort chronologically). */
+const laterDate = (a: string, b: string): string => (a > b ? a : b);
+
 const STATIC_ROUTES: readonly SiteRoute[] = [
-	{ path: "/", indexable: true, lastmod: "2026-11-11" },
-	{ path: "/services", indexable: true, lastmod: "2026-09-30" },
-	{ path: "/accident-recovery", indexable: true, lastmod: "2026-11-13" },
-	{ path: "/locations", indexable: true, lastmod: "2026-09-30" },
+	{ path: "/", indexable: true, lastmod: "2026-11-15" },
+	{ path: "/services", indexable: true, lastmod: "2026-12-08" },
+	{ path: "/accident-recovery", indexable: true, lastmod: "2026-12-08" },
+	{ path: "/locations", indexable: true, lastmod: "2026-12-08" },
 	{ path: "/blog", indexable: true, lastmod: "2026-11-13" },
 	{ path: "/about", indexable: true, lastmod: "2026-11-13" },
 	{ path: "/contact", indexable: true, lastmod: "2026-11-11" },
@@ -47,7 +56,7 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
 	...CITY_SLUGS.map(slug => ({
 		path: `/locations/${slug}`,
 		indexable: true,
-		lastmod: CITIES[slug].lastmod,
+		lastmod: laterDate(CITIES[slug].lastmod, LOCATION_TEMPLATE_LASTMOD),
 	})),
 	...BLOG_POSTS.map((post: BlogPost) => ({
 		path: `/blog/${post.slug}`,

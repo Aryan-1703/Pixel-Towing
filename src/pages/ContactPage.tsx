@@ -1,6 +1,7 @@
 import { Container, Row, Col, Card, Button, Accordion, Stack } from "react-bootstrap";
 import { Phone, Mail, MapPin, Clock, MessageSquare, ShieldCheck } from "lucide-react";
 import SEO from "../components/SEO";
+import Breadcrumbs from "../components/Breadcrumbs";
 import { BUSINESS, DISPATCH_MESSAGE, absoluteUrl, paymentMethodsText } from "../content/site";
 import { SERVICE_AREAS } from "../content/cities";
 
@@ -42,13 +43,15 @@ const pageStyles = `
   }
 `;
 
+const PAGE_URL = absoluteUrl("/contact");
+
 const ContactPage = () => {
 	return (
 		<>
 			<SEO
 				title="Contact Pixel Towing | 24/7 Tow Truck Brampton"
 				description="Contact Pixel Towing 24/7 by phone, WhatsApp or email for towing and roadside assistance in Brampton, Mississauga, Caledon and the GTA. Call 647-673-9755."
-				canonical={absoluteUrl("/contact")}
+				canonical={PAGE_URL}
 			/>
 
 			<style>{pageStyles}</style>
@@ -65,6 +68,7 @@ const ContactPage = () => {
 					<div className="mt-4">
 						<Button
 							href={BUSINESS.phoneHref}
+								data-cta="contact-hero-call"
 							variant="warning"
 							size="lg"
 							className="rounded-pill px-5 fw-bold shadow-lg"
@@ -74,6 +78,8 @@ const ContactPage = () => {
 					</div>
 				</Container>
 			</div>
+
+			<Breadcrumbs trail={[{ name: "Home", to: "/" }, { name: "Contact" }]} currentUrl={PAGE_URL} />
 
 			<div className="py-5 bg-light">
 				<Container>
@@ -98,6 +104,7 @@ const ContactPage = () => {
 										</div>
 										<Button
 											href={BUSINESS.phoneHref}
+												data-cta="contact-phone-card"
 											variant="danger"
 											className="rounded-pill fw-bold"
 										>

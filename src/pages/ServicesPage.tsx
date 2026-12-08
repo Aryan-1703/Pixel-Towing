@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ShieldAlert, KeyRound, Wrench, Zap, Truck, Phone, Banknote, type LucideIcon } from "lucide-react";
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
+import PriceSummary from "../components/PriceSummary";
 import { IMAGES, type SiteImage } from "../assets/images";
 import { BUSINESS, DISPATCH_MESSAGE, absoluteUrl } from "../content/site";
 import { ACCIDENT_RECOVERY, SERVICE_LINKS, servicePath } from "../content/services";
@@ -112,6 +113,16 @@ const ServicesPage = () => {
 
 			<div className="py-5 bg-light">
 				<Container>
+					<Row className="justify-content-center mb-4">
+						<Col lg={9}>
+							<p className="lead text-secondary mb-0">
+								Pixel Towing is a Brampton tow company. We handle accident towing, flatbed towing
+								for AWD, 4WD, luxury and low-clearance vehicles, car lockouts, battery boosts, flat
+								tire changes and scrap car removal, with dispatch around the clock. Pick a service
+								below for how it works and what to expect, or call and tell dispatch what happened.
+							</p>
+						</Col>
+					</Row>
 					<Row xs={1} md={2} lg={3} className="g-4">
 						{SERVICE_CARDS.map(s => (
 							<Col key={s.link}>
@@ -137,6 +148,16 @@ const ServicesPage = () => {
 								</Card>
 							</Col>
 						))}
+					</Row>
+				</Container>
+			</div>
+
+			<div className="pb-5 bg-light">
+				<Container>
+					<Row className="justify-content-center">
+						<Col lg={9}>
+							<PriceSummary heading="What Do Our Services Cost?" />
+						</Col>
 					</Row>
 				</Container>
 			</div>
@@ -172,7 +193,7 @@ const ServicesPage = () => {
 				<Container>
 					<h2 className="fw-bold">Need Roadside Help Now?</h2>
 					<p className="lead text-white-50 mb-4">{DISPATCH_MESSAGE.short} — call any time.</p>
-					<Button href={BUSINESS.phoneHref} variant="warning" size="lg" className="fw-bold px-5 py-3 rounded-pill">
+					<Button href={BUSINESS.phoneHref} data-cta="services-bottom-call" variant="warning" size="lg" className="fw-bold px-5 py-3 rounded-pill">
 						<Phone className="me-2" />
 						Call {BUSINESS.phoneDisplay}
 					</Button>

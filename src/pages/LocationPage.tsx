@@ -99,7 +99,7 @@ const CityHero = ({ city }: { city: CityContent }) => (
 			<p className="text-white-50 mb-4 mx-auto" style={{ maxWidth: "680px" }}>
 				Serving {city.neighbourhoods}
 			</p>
-			<Button href={BUSINESS.phoneHref} variant="warning" size="lg" className="rounded-pill px-5 fw-bold shadow-lg">
+			<Button href={BUSINESS.phoneHref} data-cta="city-hero-call" variant="warning" size="lg" className="rounded-pill px-5 fw-bold shadow-lg">
 				<Phone className="me-2 mb-1" size={18} /> Call {BUSINESS.phoneDisplay}
 			</Button>
 		</Container>
@@ -205,7 +205,7 @@ const CityCta = ({ city }: { city: CityContent }) => (
 		<Container>
 			<h2 className="display-5 fw-bold mb-2">Need a tow in {city.name}?</h2>
 			<p className="text-white-50 mb-4">{DISPATCH_MESSAGE.short} — call any time.</p>
-			<Button href={BUSINESS.phoneHref} variant="warning" size="lg" className="fw-bold rounded-pill px-5 py-3 text-dark shadow-lg">
+			<Button href={BUSINESS.phoneHref} data-cta="city-bottom-call" variant="warning" size="lg" className="fw-bold rounded-pill px-5 py-3 text-dark shadow-lg">
 				<Phone className="me-2" size={20} /> {BUSINESS.phoneDisplay}
 			</Button>
 		</Container>

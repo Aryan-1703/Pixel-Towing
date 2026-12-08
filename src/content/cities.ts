@@ -151,7 +151,7 @@ export const CITIES: Record<CitySlug, CityContent> = {
 		heading: "Etobicoke Tow Truck and Roadside Service",
 		towZoneHighways: "Highways 401, 409 and 427 and the QEW",
 		metaDescription:
-			"Etobicoke towing and roadside help — Gardiner, Queensway and Rexdale to Long Branch. 24/7 dispatch: 647-673-9755.",
+			"Etobicoke towing, lockouts and battery boosts — Rexdale to Long Branch, the Gardiner and the Queensway. 24/7 dispatch: 647-673-9755.",
 		intro:
 			"Etobicoke's calls split between Rexdale's industrial areas in the north, the commuter routes through the middle, and the lakeshore neighbourhoods in the south.",
 		roads: "the Gardiner Expressway, the Queensway, Kipling Avenue, Islington Avenue and Dixon Road",

@@ -111,8 +111,9 @@ const HeroSection = () => (
 						<Phone className="me-2" />
 						Call {BUSINESS.phoneDisplay}
 					</Button>
-					<Link to="/services" className="btn btn-outline-light btn-lg rounded-pill px-5 py-3">
-						Towing and roadside services
+					{/* Price is the second question after "can you come?"; services are one tap away in the menu. */}
+					<Link to={TOW_COST_CALCULATOR_PATH} className="btn btn-outline-light btn-lg rounded-pill px-5 py-3">
+						See towing prices
 					</Link>
 				</Stack>
 				<div className="mt-3">
@@ -247,6 +248,11 @@ const ServicesSection = () => (
 					</Link>
 				))}
 			</div>
+			<p className="text-center mt-4 mb-0">
+				<Link to="/services" className="fw-medium">
+					All towing and roadside services <ArrowRight size={14} />
+				</Link>
+			</p>
 		</Container>
 	</section>
 );
@@ -393,7 +399,7 @@ const AboutBlock = () => (
 						Need <Link to={ACCIDENT_RECOVERY.path}>accident towing in Brampton</Link>,{" "}
 						<Link to={servicePath("vehicle-transport")}>flatbed towing for AWD vehicles</Link>, or a{" "}
 						<Link to={servicePath("lockout")}>car lockout service</Link>? Call{" "}
-						<a href={BUSINESS.phoneHref} className="fw-bold text-dark">
+						<a href={BUSINESS.phoneHref} data-cta="home-inline-phone" className="fw-bold text-dark">
 							{BUSINESS.phoneDisplay}
 						</a>{" "}
 						any time.
@@ -412,7 +418,7 @@ const FinalCta = () => (
 				{DISPATCH_MESSAGE.full}
 			</p>
 			<Stack gap={3} direction="horizontal" className="justify-content-center flex-wrap">
-				<Button href={BUSINESS.phoneHref} variant="warning" size="lg" className="fw-bold rounded-pill px-5 py-3 text-dark shadow-lg">
+				<Button href={BUSINESS.phoneHref} data-cta="home-bottom-call" variant="warning" size="lg" className="fw-bold rounded-pill px-5 py-3 text-dark shadow-lg">
 					<Phone className="me-2" /> Call {BUSINESS.phoneDisplay}
 				</Button>
 				<Button

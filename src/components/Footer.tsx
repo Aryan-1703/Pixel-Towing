@@ -119,6 +119,7 @@ const Footer: React.FC = () => {
 
 							<Button
 								href={BUSINESS.phoneHref}
+									data-cta="footer-call-button"
 								variant="warning"
 								size="lg"
 								className="fw-bold text-dark w-100 shadow-sm"
@@ -159,11 +160,8 @@ const Footer: React.FC = () => {
 								<li>
 									<Link to="/about">About Pixel Towing</Link>
 								</li>
-								<li>
-									<a href="/sitemap.xml" target="_blank" rel="noopener noreferrer">
-										Sitemap
-									</a>
-								</li>
+								{/* No /sitemap.xml link: Google treated it as a page ("crawled – not
+								    indexed"). robots.txt and Search Console already point to it. */}
 							</Stack>
 						</Col>
 
@@ -187,7 +185,7 @@ const Footer: React.FC = () => {
 							<h2 className="footer-title">Contact Dispatch</h2>
 
 							<Stack gap={3}>
-								<a href={BUSINESS.phoneHref} className="d-flex align-items-center">
+								<a href={BUSINESS.phoneHref} data-cta="footer-phone" className="d-flex align-items-center">
 									<Phone size={18} className="me-3 text-warning" />
 									<span className="footer-phone">{BUSINESS.phoneDisplay}</span>
 								</a>

@@ -93,7 +93,7 @@ const AppStoreButton = ({ size = "lg" }: { size?: "sm" | "lg" }) => (
  * so the call button stays the one primary action above the fold.
  */
 export const RoadLiftHeroLink = () => (
-	<a href={`#${ROADLIFT_SECTION_ID}`} className="link-warning fw-medium small">
+	<a href={`#${ROADLIFT_SECTION_ID}`} className="link-warning fw-medium small tap-target">
 		<Smartphone size={16} className="me-1 mb-1" aria-hidden="true" />
 		Prefer an app? Book with {ROADLIFT.name}
 	</a>

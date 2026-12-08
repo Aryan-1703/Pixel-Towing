@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Navbar, Nav, Container, Button } from "react-bootstrap";
 import { Phone, ShieldAlert } from "lucide-react";
 import { BUSINESS } from "../content/site";
+import { TOW_COST_CALCULATOR_PATH } from "../content/routes";
 import LocationsMenu from "./LocationsMenu";
 import "../css/AppNavbar.css";
 
@@ -64,11 +65,12 @@ const AppNavbar = () => {
 
 				<Navbar.Collapse id="basic-navbar-nav">
 					<Nav className="ms-auto align-items-center text-center">
+						{/* Hidden at lg (992–1199px) so the bar fits on one line; the brand links home. */}
 						<Nav.Link
 							as={Link}
 							to="/"
 							onClick={() => setExpanded(false)}
-							className="fw-medium mx-1"
+							className="fw-medium mx-1 d-lg-none d-xl-block"
 						>
 							Home
 						</Nav.Link>
@@ -92,6 +94,16 @@ const AppNavbar = () => {
 							className="fw-medium mx-1"
 						>
 							Services
+						</Nav.Link>
+
+						{/* Price shoppers' answer, one tap from every page. */}
+						<Nav.Link
+							as={Link}
+							to={TOW_COST_CALCULATOR_PATH}
+							onClick={() => setExpanded(false)}
+							className="fw-medium mx-1"
+						>
+							Prices
 						</Nav.Link>
 
 						{/* Remount when the mobile menu opens or closes, so the submenu starts closed. */}
@@ -120,6 +132,7 @@ const AppNavbar = () => {
 							variant="warning"
 							className="ms-lg-3 fw-bold mt-3 mt-lg-0 rounded-pill px-4"
 							aria-label={`Call Pixel Towing ${BUSINESS.phoneDisplay}`}
+							data-cta="navbar-call-button"
 						>
 							<Phone size={18} className="me-2 mb-1" />
 							{BUSINESS.phoneDisplay}

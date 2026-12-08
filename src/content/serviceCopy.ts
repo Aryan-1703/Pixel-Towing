@@ -9,6 +9,26 @@
 import { KeyRound, Wrench, Zap, Truck, type LucideIcon } from "lucide-react";
 import { IMAGES, type SiteImage } from "../assets/images";
 import type { ServiceSlug } from "./services";
+import { TOW_COST_CALCULATOR_PATH } from "./routes";
+import {
+	BOOST_RATE,
+	LOCKOUT_RATE,
+	TAX_NOTE,
+	TIRE_CHANGE_RATE,
+	formatCad,
+	type RoadsideRate,
+} from "./rates";
+
+/*
+ * Price answers quote the published rates in rates.ts (the tow cost
+ * calculator's source), so a service page can never disagree with it.
+ */
+const CALCULATOR_LINK = `All our prices are on the [tow cost calculator](${TOW_COST_CALCULATOR_PATH}).`;
+const PRICE_IS_ESTIMATE = "It's an estimate: we confirm the price by phone before we dispatch";
+
+/** "A car lockout starts at $50 in Brampton; outside Brampton the price depends on distance." */
+const bramptonFromPrice = (rate: RoadsideRate): string =>
+	`A ${rate.name.toLowerCase()} starts at ${formatCad(rate.price)} in Brampton; outside Brampton the price depends on distance.`;
 
 export interface ServiceSection {
 	heading: string;
@@ -109,7 +129,7 @@ const LOCKOUT: ServiceCopy = {
 		{
 			question: "How much does a car lockout cost in Brampton?",
 			answer:
-				"It depends on the time of day, your location and the vehicle. We quote the price over the phone before we dispatch, so you know the cost before the technician arrives. Many roadside assistance plans and some credit cards include lockout service — check yours.",
+				`${bramptonFromPrice(LOCKOUT_RATE)} ${TAX_NOTE} ${PRICE_IS_ESTIMATE}, so you know the cost before the technician arrives. ${CALCULATOR_LINK} Many roadside assistance plans and some credit cards include lockout service — check yours.`,
 		},
 		{
 			question: "How long does it take to unlock a car?",
@@ -218,7 +238,7 @@ const TIRE_CHANGE: ServiceCopy = {
 		{
 			question: "How much does a roadside tire change cost?",
 			answer:
-				"It depends on the time of day, your location and the vehicle. We quote the price before we dispatch, so you know the cost before we arrive.",
+				`A roadside tire change is ${formatCad(TIRE_CHANGE_RATE.price)}, using your own spare. ${TAX_NOTE} ${PRICE_IS_ESTIMATE}, so you know the cost before we arrive. ${CALCULATOR_LINK}`,
 		},
 	],
 };
@@ -289,7 +309,12 @@ const JUMP_START: ServiceCopy = {
 		{
 			question: "How much does a battery boost cost?",
 			answer:
-				"It depends on the time of day, your location and the vehicle. We quote the price before we dispatch. Many roadside assistance plans include boosts — check yours.",
+				`${bramptonFromPrice(BOOST_RATE)} ${TAX_NOTE} ${PRICE_IS_ESTIMATE}. ${CALCULATOR_LINK} Many roadside assistance plans include boosts — check yours.`,
+		},
+		{
+			question: "Is it my battery or my alternator?",
+			answer:
+				"If the car starts after a boost and keeps starting normally over the next few days, the battery is the likely cause. If it dies again within minutes, or while you're driving, suspect the alternator or another part of the charging system. Our guide to [dead battery vs bad alternator](/blog/dead-battery-vs-bad-alternator) explains the signs and a simple voltage check.",
 		},
 	],
 };
@@ -371,7 +396,7 @@ const FLATBED: ServiceCopy = {
 		{
 			question: "How much does flatbed towing cost?",
 			answer:
-				"It depends on the distance, the vehicle and the time of day. We quote the price before we dispatch, and before any work starts you're entitled to see the operator's maximum rate schedule under Ontario's towing rules.",
+				`It depends on the distance, the vehicle and the time of day. We quote the price before we dispatch, and before any work starts you're entitled to see the operator's maximum rate schedule under Ontario's towing rules. Our tow rates and an instant estimate are on the [tow cost calculator](${TOW_COST_CALCULATOR_PATH}).`,
 		},
 	],
 };
@@ -428,7 +453,17 @@ const SCRAP: ServiceCopy = {
 		{
 			question: "How much will you pay for my car?",
 			answer:
-				"It depends on the vehicle and current metal prices. Call with the make, model, year and condition and we'll give you an offer with no obligation.",
+				"It depends on the vehicle's make, model, year and condition and on current scrap metal prices, so we don't publish a fixed price. Call with those details and we'll give you an offer by phone, with no obligation, before anything is booked. Towing isn't deducted from it.",
+		},
+		{
+			question: "Will you take a car that doesn't run?",
+			answer:
+				"Yes. We take most vehicles regardless of condition: non-runners, accident damage, missing wheels or high mileage. When you call, tell us whether it rolls and whether all the wheels are on.",
+		},
+		{
+			question: "Can I scrap a car my insurer wrote off?",
+			answer:
+				"If your insurer settles the claim and keeps the car, it usually arranges the removal itself. If you keep a vehicle branded Irreparable, Ontario only allows it to be used for parts or scrap, and we can take it away.",
 		},
 		{
 			question: "Do I pay for the tow?",

@@ -27,6 +27,19 @@
 		max-height: 70vh;
 		overflow-y: auto;
 	}
+
+	/* One line per item: a wrapped label doubles the bar's height. */
+	.navbar-custom .navbar-nav > * {
+		white-space: nowrap;
+	}
+}
+
+/* 992–1199px: the menu fits on one line only without the links' side margins (mx-1). */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+	.navbar-custom .navbar-nav .nav-link {
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+	}
 }
 
 /* 44px minimum touch target for the hamburger. */

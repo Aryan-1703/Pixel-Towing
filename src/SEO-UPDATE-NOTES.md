@@ -21,18 +21,24 @@ _Last updated: September 30, 2026 (production SEO pass)._
 2. `scripts/prerender.mjs` — renders every manifest route plus the 404 page with
    Puppeteer, and **fails the build** if a page has ≠1 title/description, a wrong
    or missing canonical, FAQPage schema, or ≠1 business schema node.
-   - `postbuild` first runs `puppeteer browsers install chrome-headless-shell`.
-     Newer npm (11.20+, which Railway's Node 26 ships) skips dependency install
-     scripts unless they are approved. Puppeteer's own Chrome download is one of
-     them, and a skipped download failed the 2026-12-08 deploy.
-   - When the browser is already cached, the step takes about a second.
+   - **Node is pinned to 24** (`.node-version`, which Railpack reads).
+     - On 2026-12-08 Railpack's default moved from Node 24.22.2 to 26.13.1, and
+       three deploys failed.
+     - On Node 26, Puppeteer's browser download (`extract-zip` 2.0.1 /
+       `yauzl` 2.10.0) stops partway through unpacking and still exits 0. It
+       leaves a folder with no executable, and the prerender can't start Chrome.
+     - Before moving to Node 26, upgrade Puppeteer and check that a build
+       from an empty browser folder prerenders all pages.
+   - `postbuild` first runs `puppeteer browsers install chrome-headless-shell`,
+     so the build doesn't depend on Puppeteer's own install script. npm 11.20+
+     warns that script isn't approved (`allowScripts`), and a future npm may
+     block it. When the browser is already cached, the step takes about a
+     second.
    - `.puppeteerrc.cjs` puts that browser in the OS temp folder
-     (`pixel-towing-puppeteer`), not in `~/.cache/puppeteer`.
-     - Railway's build cache kept a half-installed Chrome folder there, and
-       Puppeteer won't install over one.
-     - A build's temp folder starts empty and isn't deployed.
+     (`pixel-towing-puppeteer`), not in `~/.cache/puppeteer`. A build's temp
+     folder starts empty and isn't deployed.
    - If a local build fails with "folder exists but the executable is missing",
-     delete that temp folder.
+     delete that folder.
 3. `server.mjs` (Railway start command) — 200 for prerendered pages, real HTTP
    301 for `routes.ts` redirects, trailing slashes, `www.` and `http://`, and real
    HTTP 404 (serving `dist/404.html`) for everything else. `.htaccess` is gone:

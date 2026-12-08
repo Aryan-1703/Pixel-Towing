@@ -21,6 +21,11 @@ _Last updated: September 30, 2026 (production SEO pass)._
 2. `scripts/prerender.mjs` — renders every manifest route plus the 404 page with
    Puppeteer, and **fails the build** if a page has ≠1 title/description, a wrong
    or missing canonical, FAQPage schema, or ≠1 business schema node.
+   - `postbuild` first runs `puppeteer browsers install chrome-headless-shell`.
+     Newer npm (11.20+, which Railway's Node 26 ships) skips dependency install
+     scripts unless they are approved. Puppeteer's own Chrome download is one of
+     them, and a skipped download failed the 2026-12-08 deploy.
+   - When the browser is already cached, the step takes about a second.
 3. `server.mjs` (Railway start command) — 200 for prerendered pages, real HTTP
    301 for `routes.ts` redirects, trailing slashes, `www.` and `http://`, and real
    HTTP 404 (serving `dist/404.html`) for everything else. `.htaccess` is gone:

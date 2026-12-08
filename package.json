@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "postbuild": "node scripts/prerender.mjs",
+    "postbuild": "puppeteer browsers install chrome-headless-shell && node scripts/prerender.mjs",
     "start": "node server.mjs",
     "lint": "eslint .",
     "test": "node --test \"tests/**/*.test.mjs\"",

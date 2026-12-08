@@ -4,6 +4,7 @@
  * Serves the prerendered build in dist/ with correct HTTP semantics:
  *   /real-page          → 200  (dist/real-page/index.html)
  *   /old-page           → 301  (PERMANENT_REDIRECTS in src/content/routes.ts)
+ *   /retired-file.jpg   → 301  (RETIRED_FILE_REDIRECTS, same file)
  *   /does-not-exist     → 404  (dist/404.html, the prerendered NotFound page)
  *   POST /api/call-tap  → 204  (call-button tap counter, server/callTap.mjs)
  *   POST /api/csp-report → 204 (CSP violation reports, server/cspReport.mjs)

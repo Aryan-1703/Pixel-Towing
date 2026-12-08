@@ -74,6 +74,17 @@ export const PERMANENT_REDIRECTS: Readonly<Record<string, string>> = {
 	"/services/accident-recovery": "/accident-recovery",
 };
 
+/**
+ * Retired files in public/ that old link previews still request, each 301'd by
+ * server.mjs to its replacement. Kept apart from PERMANENT_REDIRECTS, whose
+ * targets must be page routes.
+ */
+export const RETIRED_FILE_REDIRECTS: Readonly<Record<string, string>> = {
+	// The share image until 2026-09-30; previews of links shared before then
+	// still point at it.
+	"/social-preview.jpg": "/og-default.jpg",
+};
+
 /** Path the prerenderer renders the NotFound page from; saved as dist/404.html. */
 export const NOT_FOUND_PRERENDER_PATH = "/__not-found";
 

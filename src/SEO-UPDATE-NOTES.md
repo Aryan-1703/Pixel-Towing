@@ -297,6 +297,38 @@ Second audit: `pixeltowing.com-audit/2026-11-13/` (local only, not in git).
   - `blog/postsPart1.ts`;
   - `blog/postsPart2.ts`.
   `BLOG_POSTS` keeps the same order.
+- **Retired share image:** `/social-preview.jpg` (the share image until
+  2026-09-30) now 301s to `/og-default.jpg`, so old link previews show an image.
+  The list is `RETIRED_FILE_REDIRECTS` in `routes.ts`, checked at build time.
+
+## Cloudflare settings (2026-12-08)
+- **HTML is cached at the edge.** Cache Rule "Cache pages, follow origin
+  Cache-Control (not /api/)": `http.host eq "pixeltowing.com"` and the path
+  doesn't start with `/api/`.
+  - It is eligible for cache. The edge TTL follows the origin's
+    `Cache-Control` and bypasses the cache if there is none. The browser TTL
+    respects the origin.
+  - Pages are kept 5 minutes (`s-maxage=300`); 404s and redirects follow their
+    own headers. Browsers still revalidate HTML (`max-age=0`).
+  - The server wait for a cached page dropped from about 130–155 ms to 60–70 ms.
+  - **After every deploy, purge the cache:** Caching → Configuration → Purge
+    Everything. Without the purge, an edge copy of an old page can link to
+    `/assets` files the deploy removed, for up to 6 minutes.
+- **Always Use HTTPS: on.** `http://` is redirected at the edge. This is safe
+  because the SSL mode is Full, so Cloudflare reaches Railway over HTTPS.
+- **Minimum TLS: 1.2** (was 1.0).
+- **SSL mode stays Full, not Full (strict).** Railway's docs say so for
+  proxied domains: Railway can't always renew a certificate for the custom
+  domain and falls back to `*.up.railway.app`, which strict mode rejects
+  (error 526).
+- **Crawler Hints: off.** Turning it on accepts Cloudflare's supplemental terms
+  for the feature; that is the owner's call.
+- Checked and left as is:
+  - no AI crawler is blocked;
+  - Bot Fight Mode, AI Labyrinth, Rocket Loader and Email Obfuscation are off;
+  - robots.txt is the site's own.
+  - Crawler "unsuccessful" requests in AI Crawl Control are scanners probing
+    `/.env` and `/.git` under bot user agents, and they get 404s.
 
 ## Off-site (unchanged, still worth doing)
 - Keep Google Business Profile NAP exactly matching the site; add real photos.

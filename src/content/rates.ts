@@ -86,10 +86,11 @@ export const TIRE_CHANGE_RATE: RoadsideRate = {
 export const ROADSIDE_RATES: readonly RoadsideRate[] = [LOCKOUT_RATE, BOOST_RATE, TIRE_CHANGE_RATE];
 
 /**
- * Accident (collision) tows. The hook-up applies in Brampton. Insurance covers
- * the tow with collision and comprehensive coverage, or when the driver isn't
- * at fault (even with third-party liability only). An at-fault driver with
- * third-party liability only gets a separate quote.
+ * Accident (collision) tows. The hook-up applies in Brampton. Insurance usually
+ * covers the tow with collision and comprehensive coverage, or when the driver
+ * isn't at fault (even with third-party liability only). An at-fault driver
+ * with third-party liability only gets a separate quote. On the site, coverage
+ * is always "usually covered", never "covered": the owner confirms it by phone.
  */
 export const ACCIDENT_TOW_RATE = {
 	id: "accident",
@@ -155,6 +156,35 @@ export const towRateSummary = (): string =>
 	`All-wheel-drive vehicles start at ${formatCad(TOW_RATES.allWheelDrive.hookup)}.`;
 
 export const TAX_NOTE = PRICES_INCLUDE_HST ? "Prices include HST." : "Prices are before HST.";
+
+/** One wording for the accident-tow price question, on the calculator and /accident-recovery. */
+export const ACCIDENT_COST_QUESTION = `How much does an accident tow cost in ${ACCIDENT_TOW_RATE.area}?`;
+
+export const ACCIDENT_COST_ANSWER =
+	`Our accident tow hook-up in ${ACCIDENT_TOW_RATE.area} is ${formatCad(ACCIDENT_TOW_RATE.hookup)}. ` +
+	`Insurance usually covers it if you have collision and comprehensive coverage, or if you're not at fault, ` +
+	`even with third-party liability only. If you're at fault with third-party liability only, insurance usually ` +
+	`won't pay for it, so we quote you a separate price before we hook up. ${TAX_NOTE} This is an estimate: ` +
+	`nothing is final until we confirm the price and your coverage by phone.`;
+
+/**
+ * Brampton's last city-set collision tow rate (By-law 1-2022). AI answers still
+ * quote it, so the site says plainly that it no longer applies.
+ */
+export const OLD_BRAMPTON_COLLISION_RATE = 400;
+
+/** City of Brampton news release: the City stopped overseeing towing on 2024-01-01. */
+export const BRAMPTON_TOWING_CHANGE_URL =
+	"https://www.brampton.ca/EN/City-Hall/News/Pages/Service-and-Information-Update.aspx/459";
+
+export const BRAMPTON_TOWING_CHANGE_LABEL = "City of Brampton: provincial changes to the towing industry";
+
+/** Answer to "does Brampton still set tow rates?", shared by every page that asks it. */
+export const BRAMPTON_RATES_ANSWER =
+	`No. Since January 1, 2024, the province regulates towing under the Towing and Storage Safety and ` +
+	`Enforcement Act (TSSEA), and the City of Brampton no longer oversees tow operators or sets tow rates. ` +
+	`You may still see Brampton's old ${formatCad(OLD_BRAMPTON_COLLISION_RATE)} collision rate online; it no longer applies. ` +
+	`Today each operator files a maximum rate schedule with the province and can't charge for anything that isn't on it.`;
 
 /** Shown with every price and coverage answer: nothing on the site is a final quote. */
 export const ESTIMATE_DISCLAIMER =

@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import { Container, Row, Col, Card, Form, Table, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -11,9 +11,15 @@ import { BUSINESS, BUSINESS_REF, SITE_ORIGIN, absoluteUrl, paymentMethodsText } 
 import { AUTHOR } from "../content/author";
 import { IMAGES } from "../assets/images";
 import { TOW_COST_CALCULATOR_PATH } from "../content/routes";
+import { buildPriceServiceSchema } from "../content/priceSchema";
 import {
+	ACCIDENT_COST_ANSWER,
+	ACCIDENT_COST_QUESTION,
 	ACCIDENT_TOW_RATE,
 	BOOST_RATE,
+	BRAMPTON_RATES_ANSWER,
+	BRAMPTON_TOWING_CHANGE_LABEL,
+	BRAMPTON_TOWING_CHANGE_URL,
 	DRIVE_TYPES,
 	ESTIMATE_DISCLAIMER,
 	EXAMPLE_TOW_DISTANCES_KM,
@@ -49,14 +55,28 @@ const sampleEstimate = estimateTow("twoWheelDrive", SAMPLE_KM);
 const SAMPLE_EXTRA_KM = sampleEstimate.ok ? sampleEstimate.estimate.extraKm : 0;
 const ACCIDENT_HOOKUP = formatCad(ACCIDENT_TOW_RATE.hookup);
 /** Official sources for the rate rules the page states. */
-const BRAMPTON_TOW_LICENSING_URL = "https://www.brampton.ca/EN/Business/Licensing/Pages/Tow-Trucks.aspx";
 const ONTARIO_TOW_RIGHTS_URL = "https://www.ontario.ca/page/know-your-rights-when-getting-tow";
 const TOW_ZONE_URL = "https://www.ontario.ca/page/tow-zone-pilot-program";
 const MTO_RATE_LOOKUP_URL = "https://www.clientinformation.mto.gov.on.ca";
-/** Brampton's last city-set collision tow rate (By-law 1-2022), before the TSSEA replaced city licensing. */
-const OLD_BRAMPTON_COLLISION_RATE = 400;
 const KM_HINT_ID = "calc-km-hint";
 const RESULT_ID = "calc-result";
+/** Smallest comfortable touch target; Bootstrap's default inputs are 38px tall. */
+const MIN_TAP_TARGET_PX = 44;
+const TAP_TARGET_STYLE = { minHeight: MIN_TAP_TARGET_PX } as const;
+
+/**
+ * Keeps the estimate on screen after a menu choice. On phones the result sits
+ * below the inputs, so a new price could otherwise change out of sight. Not
+ * used while typing a distance: scrolling then would move the input away.
+ */
+const scrollIntoViewSoon = (element: HTMLElement | null) => {
+	if (!element) return;
+	// Runs after React has rendered the new result.
+	requestAnimationFrame(() => {
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		element.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+	});
+};
 
 /** Total for a tow the estimator always accepts (example distances are within range). */
 const exampleTotal = (drive: DriveType, km: number): string => {
@@ -169,7 +189,7 @@ const ACCIDENT_RESULTS: Readonly<Record<CoverageId, { headline: string; detail: 
 	"third-party-at-fault": {
 		headline: "Separate quote",
 		detail:
-			"If you're at fault and only have third-party liability, your insurance won't pay for your tow. We'll give you a separate price for your situation before we hook up.",
+			"If you're at fault and only have third-party liability, your insurance usually won't pay for your tow. We'll give you a separate price for your situation before we hook up.",
 	},
 	unsure: {
 		headline: "Call for your price",
@@ -191,7 +211,11 @@ type SelectChange = ChangeEvent<HTMLSelectElement>;
 const ServiceSelect = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => (
 	<Form.Group className="mb-3" controlId="calc-service">
 		<Form.Label className="fw-medium">What do you need?</Form.Label>
-		<Form.Select value={value} onChange={(event: SelectChange) => onChange(event.target.value)}>
+		<Form.Select
+			value={value}
+			style={TAP_TARGET_STYLE}
+			onChange={(event: SelectChange) => onChange(event.target.value)}
+		>
 			{DRIVE_TYPES.map(type => (
 				<option key={type} value={type}>
 					Tow: {TOW_RATES[type].label}
@@ -212,6 +236,7 @@ const CoverageSelect = ({ value, onChange }: { value: CoverageId; onChange: (val
 		<Form.Label className="fw-medium">Your car insurance</Form.Label>
 		<Form.Select
 			value={value}
+			style={TAP_TARGET_STYLE}
 			aria-describedby={RESULT_ID}
 			onChange={(event: SelectChange) => isCoverageId(event.target.value) && onChange(event.target.value)}
 		>
@@ -240,6 +265,7 @@ const DistanceField = ({ value, invalid, onChange }: DistanceFieldProps) => (
 			max={MAX_ESTIMATE_KM}
 			step={1}
 			value={value}
+			style={TAP_TARGET_STYLE}
 			aria-describedby={`${KM_HINT_ID} ${RESULT_ID}`}
 			aria-invalid={invalid}
 			onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
@@ -252,10 +278,20 @@ const TowCalculator = () => {
 	const [service, setService] = useState<string>("twoWheelDrive");
 	const [kmText, setKmText] = useState(String(SAMPLE_KM));
 	const [coverage, setCoverage] = useState<CoverageId>("full");
+	const resultRef = useRef<HTMLDivElement>(null);
 	const roadside = ROADSIDE_RATES.find(rate => rate.id === service);
 	const drive = isDriveType(service) ? service : null;
 	const isAccident = service === ACCIDENT_TOW_RATE.id;
 	const kmInvalid = drive !== null && !estimateTow(drive, Number(kmText)).ok;
+
+	const changeService = (value: string) => {
+		setService(value);
+		scrollIntoViewSoon(resultRef.current);
+	};
+	const changeCoverage = (value: CoverageId) => {
+		setCoverage(value);
+		scrollIntoViewSoon(resultRef.current);
+	};
 
 	return (
 		<Card className="border-0 shadow-sm rounded-4 p-4 p-md-5 mb-5 bg-white">
@@ -264,11 +300,19 @@ const TowCalculator = () => {
 				Tow cost calculator
 			</h2>
 			<Form onSubmit={event => event.preventDefault()}>
-				<ServiceSelect value={service} onChange={setService} />
+				<ServiceSelect value={service} onChange={changeService} />
 				{drive && <DistanceField value={kmText} invalid={kmInvalid} onChange={setKmText} />}
-				{isAccident && <CoverageSelect value={coverage} onChange={setCoverage} />}
+				{isAccident && <CoverageSelect value={coverage} onChange={changeCoverage} />}
 			</Form>
-			<div id={RESULT_ID} className="rounded-3 bg-light p-4 mb-4" role="status" aria-atomic="true">
+			<div
+				id={RESULT_ID}
+				ref={resultRef}
+				className="rounded-3 bg-light p-4 mb-4"
+				role="status"
+				aria-atomic="true"
+				// Clear the sticky call bar (MobileCallBar.css) when scrolled into view.
+				style={{ scrollMarginBottom: "calc(var(--call-bar-height) + 1rem)" }}
+			>
 				<p className="small text-uppercase fw-bold text-secondary mb-2">Estimated price</p>
 				{drive && <EstimateOutput drive={drive} kmText={kmText} />}
 				{roadside && <RoadsideOutput rate={roadside} />}
@@ -307,8 +351,8 @@ const RateTable = () => (
 					</td>
 					<td className="fw-bold text-nowrap">{ACCIDENT_HOOKUP}</td>
 					<td>
-						Hook-up. Covered by insurance if you have collision and comprehensive coverage, or if you're
-						not at fault. At fault with third-party liability only? We quote you a separate price.
+						Hook-up. Usually covered by insurance if you have collision and comprehensive coverage, or if
+						you're not at fault. At fault with third-party liability only? We quote you a separate price.
 					</td>
 				</tr>
 				{ROADSIDE_RATES.map(rate => (
@@ -445,13 +489,13 @@ const buildFaqs = (): readonly Faq[] => [
 		a: `Yes. It's ${formatCad(TWO_WD.hookup)} for front- or rear-wheel drive and ${formatCad(AWD.hookup)} for all-wheel drive, and it includes the first ${INCLUDED_KM} km of the tow.`,
 	},
 	{
-		q: "How much does an accident tow cost in Brampton?",
-		a: `Our accident tow hook-up in ${ACCIDENT_TOW_RATE.area} is ${ACCIDENT_HOOKUP}. Insurance usually covers the tow if you have collision and comprehensive coverage, or if you're not at fault, even with third-party liability only. If you're at fault and only have third-party liability, insurance won't pay for it, so we give you a separate price before we hook up. ${COVERAGE_CONFIRM_TEXT} ${TAX_NOTE}`,
+		q: ACCIDENT_COST_QUESTION,
+		a: ACCIDENT_COST_ANSWER,
 	},
 	{
 		q: "Does the City of Brampton still set tow rates?",
-		a: `No. Since January 1, 2024, the province regulates towing under the Towing and Storage Safety and Enforcement Act, and the City no longer licenses tow operators. You may still see Brampton's old ${formatCad(OLD_BRAMPTON_COLLISION_RATE)} collision rate online. Today each operator files a maximum rate schedule with the province and can't charge for anything that isn't on it.`,
-		source: { label: "City of Brampton: tow truck licensing changes", url: BRAMPTON_TOW_LICENSING_URL },
+		a: BRAMPTON_RATES_ANSWER,
+		source: { label: BRAMPTON_TOWING_CHANGE_LABEL, url: BRAMPTON_TOWING_CHANGE_URL },
 	},
 	{
 		q: "How much is a car lockout or a battery boost?",
@@ -510,7 +554,7 @@ const TowCostCalculatorPage = () => (
 			imageAlt={PAGE_IMAGE.alt}
 		/>
 		<Helmet>
-			<script type="application/ld+json">{JSON.stringify(buildSchema())}</script>
+			<script type="application/ld+json">{JSON.stringify([buildSchema(), buildPriceServiceSchema(PAGE_URL)])}</script>
 		</Helmet>
 
 		<Breadcrumbs trail={[{ name: "Home", to: "/" }, { name: "Tow cost calculator" }]} currentUrl={PAGE_URL} />

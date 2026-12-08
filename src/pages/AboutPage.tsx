@@ -7,7 +7,7 @@ import Breadcrumbs from "../components/Breadcrumbs";
 import { AUTHOR } from "../content/author";
 import { SERVICE_AREAS } from "../content/cities";
 import { ACCIDENT_RECOVERY, SERVICE_LINKS, SERVICE_SLUGS, servicePath } from "../content/services";
-import { BUSINESS, BUSINESS_REF, ROADLIFT, absoluteUrl, paymentMethodsText, roadLiftUrl } from "../content/site";
+import { BUSINESS, BUSINESS_REF, ROADLIFT, SITE_ORIGIN, absoluteUrl, paymentMethodsText, roadLiftUrl } from "../content/site";
 
 const PAGE_URL = absoluteUrl("/about");
 const PAGE_TITLE = "About Pixel Towing";
@@ -49,6 +49,10 @@ const buildSchema = () => [
 		"@id": `${PAGE_URL}#webpage`,
 		url: PAGE_URL,
 		name: PAGE_TITLE,
+		isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+		inLanguage: "en-CA",
+		// The visible Breadcrumbs component emits the node with this @id.
+		breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
 		about: BUSINESS_REF,
 		mainEntity: BUSINESS_REF,
 	},
@@ -203,7 +207,7 @@ const Corrections = () => (
 				<Mail size={16} className="text-secondary" />
 				{BUSINESS.email}
 			</a>
-			<a href={BUSINESS.phoneHref} className="d-flex align-items-center gap-2 text-decoration-none">
+			<a href={BUSINESS.phoneHref} data-cta="about-phone" className="d-flex align-items-center gap-2 text-decoration-none">
 				<Phone size={16} className="text-warning" />
 				{BUSINESS.phoneDisplay}
 			</a>

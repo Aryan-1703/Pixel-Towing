@@ -106,7 +106,7 @@ const ServiceFaq = ({ label, faqs }: { label: string; faqs: ServiceCopy["faqs"] 
 				{faqs.map((faq, idx) => (
 					<Accordion.Item eventKey={idx.toString()} key={faq.question}>
 						<Accordion.Header as="h3" className="fw-bold">{faq.question}</Accordion.Header>
-						<Accordion.Body className="text-secondary">{faq.answer}</Accordion.Body>
+						<Accordion.Body className="text-secondary">{renderInline(faq.answer, `faq${idx}`)}</Accordion.Body>
 					</Accordion.Item>
 				))}
 			</Accordion>
@@ -140,7 +140,7 @@ const ServiceCta = ({ label }: { label: string }) => (
 		<Container>
 			<h2 className="fw-bold">Need {label.toLowerCase()} now?</h2>
 			<p className="lead text-white-50">{DISPATCH_MESSAGE.full}</p>
-			<Button href={BUSINESS.phoneHref} variant="warning" size="lg" className="fw-bold px-5 py-3 rounded-pill">
+			<Button href={BUSINESS.phoneHref} data-cta="service-bottom-call" variant="warning" size="lg" className="fw-bold px-5 py-3 rounded-pill">
 				<Phone className="me-2" />
 				Call {BUSINESS.phoneDisplay}
 			</Button>

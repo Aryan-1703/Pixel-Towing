@@ -74,7 +74,7 @@ const BlogPage = () => {
 				<div className="text-center mt-5 py-4 bg-warning rounded-4 p-4">
 					<h2 className="h3 fw-bold">Need a Tow Right Now?</h2>
 					<p className="text-dark mb-3">24/7 dispatch in Brampton, Mississauga and the GTA.</p>
-					<Button href={BUSINESS.phoneHref} variant="dark" size="lg" className="rounded-pill fw-bold px-5">
+					<Button href={BUSINESS.phoneHref} data-cta="blog-list-call" variant="dark" size="lg" className="rounded-pill fw-bold px-5">
 						<Phone size={18} className="me-2" /> {BUSINESS.phoneDisplay}
 					</Button>
 				</div>

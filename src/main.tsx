@@ -5,6 +5,10 @@ import { BrowserRouter } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./css/global.css";
 import { HelmetProvider } from "react-helmet-async";
+import { installCallTapTracking } from "./utils/callTapTracking";
+
+// Outside React, so StrictMode's double effects can't install it twice.
+installCallTapTracking();
 
 const rootElement = document.getElementById("root")!;
 

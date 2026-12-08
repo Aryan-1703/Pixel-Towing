@@ -31,6 +31,7 @@ const NotFound = () => {
 
 			<Button
 				href={BUSINESS.phoneHref}
+					data-cta="not-found-call"
 				variant="warning"
 				size="lg"
 				className="fw-bold px-5 rounded-pill mb-3"

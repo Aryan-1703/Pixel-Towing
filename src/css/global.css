@@ -10,3 +10,25 @@
 		scroll-behavior: auto !important;
 	}
 }
+
+/*
+ * Tap targets on touch screens: links in lists, the breadcrumb and small pill
+ * buttons get a hit area at least 44px tall. Links inside running text keep
+ * their line height (WCAG 2.2 exempts inline links).
+ */
+@media (pointer: coarse) {
+	.breadcrumb-item {
+		display: flex;
+		align-items: center;
+	}
+
+	.breadcrumb-item > a,
+	.footer-bg li > a,
+	.footer-bg .service-area-pill,
+	.btn-sm.rounded-pill,
+	.tap-target {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}

@@ -4,7 +4,10 @@
  * Serves the prerendered build in dist/ with correct HTTP semantics:
  *   /real-page          → 200  (dist/real-page/index.html)
  *   /old-page           → 301  (PERMANENT_REDIRECTS in src/content/routes.ts)
+ *   /retired-file.jpg   → 301  (RETIRED_FILE_REDIRECTS, same file)
  *   /does-not-exist     → 404  (dist/404.html, the prerendered NotFound page)
+ *   POST /api/call-tap  → 204  (call-button tap counter, server/callTap.mjs)
+ *   POST /api/csp-report → 204 (CSP violation reports, server/cspReport.mjs)
  *
  * No dependencies: Railway's runtime image only needs Node.
  */
@@ -15,6 +18,8 @@ import { pipeline } from "node:stream";
 import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+import { CALL_TAP_PATH, createCallTapHandler } from "./server/callTap.mjs";
+import { CSP_REPORT_PATH, createCspReportHandler } from "./server/cspReport.mjs";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
 const DIST = resolve(ROOT, "dist");
@@ -46,44 +51,74 @@ const MIME_TYPES = {
 const COMPRESSIBLE = new Set([".html", ".js", ".css", ".json", ".xml", ".txt", ".svg"]);
 
 /**
- * Report-only for now: Cloudflare can inject its own scripts at the edge, so
- * watch the browser console for violations on the live site before enforcing.
+ * Cloudflare Web Analytics, which Cloudflare injects at the edge: its script,
+ * and the endpoint it reports page views to.
+ */
+const CLOUDFLARE_ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com";
+const CLOUDFLARE_ANALYTICS_BEACON = "https://cloudflareinsights.com";
+
+/**
+ * Enforced since 2026-12-08. Under the earlier report-only policy, a scan of
+ * every page at desktop and phone widths found one violation: the Cloudflare
+ * analytics script, now allowed. Every violation is reported to
+ * /api/csp-report and logged as "csp_violation" (server/cspReport.mjs):
+ * filter Railway's logs on csp_violation after a deploy.
+ *
  * Inline styles are allowed because the prerendered HTML carries style
- * attributes; JSON-LD <script> blocks aren't executed, so script-src stays 'self'.
+ * attributes; JSON-LD <script> blocks aren't executed, so script-src needs no
+ * 'unsafe-inline'. A Cloudflare feature that injects inline scripts (Rocket
+ * Loader, Zaraz, Bot Fight Mode's JS detections) would be blocked and show up
+ * in the log: allow it here before turning it on.
  */
 const CONTENT_SECURITY_POLICY = [
 	"default-src 'self'",
-	"script-src 'self'",
+	`script-src 'self' ${CLOUDFLARE_ANALYTICS_SCRIPT}`,
 	"style-src 'self' 'unsafe-inline'",
 	"img-src 'self' data:",
 	"font-src 'self'",
-	"connect-src 'self'",
+	`connect-src 'self' ${CLOUDFLARE_ANALYTICS_BEACON}`,
 	"frame-src https://www.google.com",
 	"frame-ancestors 'self'",
 	"base-uri 'self'",
 	"form-action 'self'",
 	"object-src 'none'",
+	// report-uri only: tested end to end in Chrome. With report-to also set, Chrome
+	// ignores report-uri and sends batched Reporting API reports instead, a path
+	// that delivered nothing in local testing.
+	`report-uri ${CSP_REPORT_PATH}`,
 ].join("; ");
 
 const SECURITY_HEADERS = {
 	"X-Content-Type-Options": "nosniff",
 	"X-Frame-Options": "SAMEORIGIN",
 	"Referrer-Policy": "strict-origin-when-cross-origin",
+	// No includeSubDomains yet: browsers keep it for max-age (a year), so a
+	// subdomain whose certificate lapses (webmail, cpanel) would hard-fail. On
+	// 2026-12-08 every subdomain served valid HTTPS through Cloudflare. To add it,
+	// ramp max-age (300 → 86400 → 604800 → 31536000) while watching certificates.
 	"Strict-Transport-Security": "max-age=31536000",
-	"Content-Security-Policy-Report-Only": CONTENT_SECURITY_POLICY,
+	"Content-Security-Policy": CONTENT_SECURITY_POLICY,
 	"Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
 };
 
-function loadRedirects() {
+function loadManifest() {
 	try {
-		const manifest = JSON.parse(readFileSync(MANIFEST_FILE, "utf8"));
-		return new Map(Object.entries(manifest.redirects ?? {}));
+		return JSON.parse(readFileSync(MANIFEST_FILE, "utf8"));
 	} catch (err) {
 		throw new Error(`Cannot read ${MANIFEST_FILE} — run "npm run build" first. (${err.message})`);
 	}
 }
 
-const REDIRECTS = loadRedirects();
+const MANIFEST = loadManifest();
+const REDIRECTS = new Map(Object.entries(MANIFEST.redirects ?? {}));
+/** Every page path the site serves; a logged path from anywhere else becomes "(other)". */
+const KNOWN_PATHS = new Set((MANIFEST.routes ?? []).map(route => route.path));
+
+/** The only non-GET routes: small POST endpoints that log one line per valid request. */
+const POST_ENDPOINTS = new Map([
+	[CALL_TAP_PATH, createCallTapHandler({ knownPaths: KNOWN_PATHS, headers: SECURITY_HEADERS })],
+	[CSP_REPORT_PATH, createCspReportHandler({ knownPaths: KNOWN_PATHS, headers: SECURITY_HEADERS })],
+]);
 
 function isFile(path) {
 	try {
@@ -202,6 +237,9 @@ function canonicalRedirect(req, encodedPath, search) {
 }
 
 function handle(req, res) {
+	const postEndpoint = POST_ENDPOINTS.get((req.url ?? "").split("?")[0]);
+	if (postEndpoint) return postEndpoint(req, res);
+
 	if (req.method !== "GET" && req.method !== "HEAD") {
 		res.writeHead(405, { ...SECURITY_HEADERS, Allow: "GET, HEAD" });
 		return res.end();
@@ -227,7 +265,15 @@ function handle(req, res) {
 	return sendNotFound(req, res);
 }
 
-createServer((req, res) => {
+/**
+ * A request's headers and body must arrive within these limits (Node's defaults
+ * are 60 s and 300 s). Requests here are tiny and come through Railway's
+ * proxy, so a slow sender is holding a socket on purpose.
+ */
+const HEADERS_TIMEOUT_MS = 10_000;
+const REQUEST_TIMEOUT_MS = 15_000;
+
+const server = createServer((req, res) => {
 	try {
 		handle(req, res);
 	} catch (err) {
@@ -238,6 +284,9 @@ createServer((req, res) => {
 		}
 		res.end("Internal server error");
 	}
-}).listen(PORT, "0.0.0.0", () => {
+});
+server.headersTimeout = HEADERS_TIMEOUT_MS;
+server.requestTimeout = REQUEST_TIMEOUT_MS;
+server.listen(PORT, "0.0.0.0", () => {
 	console.log(`Pixel Towing server listening on port ${PORT}`);
 });

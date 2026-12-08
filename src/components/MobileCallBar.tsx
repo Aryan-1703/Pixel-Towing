@@ -8,7 +8,7 @@ import "../css/MobileCallBar.css";
  * Most visitors are stranded drivers on a phone and the call is the
  * conversion, so the number stays one tap away on every page. Hidden from the
  * lg breakpoint up, where the navbar's call button is always visible.
- * `data-cta` lets analytics or tag managers count taps per placement.
+ * `data-cta` names the placement in the call-tap count (src/utils/callTapTracking.ts).
  */
 const MobileCallBar = () => (
 	<div className="mobile-call-bar d-lg-none">

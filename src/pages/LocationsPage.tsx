@@ -4,6 +4,8 @@ import { MapPin, Phone } from "lucide-react";
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
 import TowZoneNotice from "../components/TowZoneNotice";
+import PriceSummary from "../components/PriceSummary";
+import { INCLUDED_KM } from "../content/rates";
 import { BUSINESS, DISPATCH_MESSAGE, absoluteUrl } from "../content/site";
 import { CITIES, SERVICE_AREAS, isCitySlug } from "../content/cities";
 
@@ -29,9 +31,15 @@ const LocationsPage = () => (
 			<Row className="justify-content-center">
 				<Col lg={9}>
 					<h1 className="fw-bold display-6 mb-3">Towing Service Areas</h1>
-					<p className="lead text-muted mb-4">
+					<p className="lead text-muted mb-3">
 						Pixel Towing is based in Brampton and serves Peel Region and the surrounding GTA
 						and Halton and Wellington communities. {DISPATCH_MESSAGE.full}
+					</p>
+					<p className="text-secondary mb-4">
+						Each area page covers the neighbourhoods and main roads we work in and the services we
+						offer there. A tow is priced by its length, with the first {INCLUDED_KM} km included in
+						the hook-up. Outside Brampton, lockout and boost prices depend on how far we have to
+						drive.
 					</p>
 				</Col>
 			</Row>
@@ -56,9 +64,10 @@ const LocationsPage = () => (
 
 			<Row className="justify-content-center">
 				<Col lg={9}>
+					<PriceSummary heading="What Does a Tow Cost?" className="mb-5" />
 					<TowZoneNotice className="mb-5" />
 					<div className="text-center">
-						<Button href={BUSINESS.phoneHref} variant="warning" size="lg" className="fw-bold rounded-pill px-5">
+						<Button href={BUSINESS.phoneHref} data-cta="locations-call" variant="warning" size="lg" className="fw-bold rounded-pill px-5">
 							<Phone size={18} className="me-2" /> Call {BUSINESS.phoneDisplay}
 						</Button>
 					</div>

@@ -206,7 +206,97 @@ Second audit: `pixeltowing.com-audit/2026-11-13/` (local only, not in git).
 - [ ] After deploying: `npm run indexnow`, then Search Console → Request indexing
       for the three insurance/accident guides, `/accident-recovery`, `/about`, the
       four expanded service pages and the edited city pages.
-- [ ] No analytics is installed, so call taps (`data-cta`) aren't counted yet.
+- [x] Call taps are counted (2026-12-08, see below).
+
+## Audit #4 fixes (2026-12-08)
+- Coverage wording: every insurance answer says "usually covered", never
+  "covered" (calculator rate table and llms.txt were the exceptions).
+- Brampton rates: `BRAMPTON_RATES_ANSWER` in `rates.ts` is the one wording, used on
+  the calculator, `/accident-recovery`, the towing-laws post and llms.txt. Its source
+  is the City's news release (`BRAMPTON_TOWING_CHANGE_URL`). The old licensing page
+  returned 404.
+- `/accident-recovery` opens with a visible price answer ($995 Brampton hook-up,
+  estimate wording) that shares its text with the FAQ.
+- "Prices" is in the navbar, and the home hero's second button opens the calculator.
+  Calculator inputs are 44px tall, and the result scrolls into view after a menu change.
+- Sitemap: city pages take the later of their own `lastmod` and
+  `LOCATION_TEMPLATE_LASTMOD` (bump it when `LocationPage.tsx` content changes).
+- **Call-tap counter:** a delegated listener (`src/utils/callTapTracking.ts`) beacons
+  `{cta, path}` for every `tel:` tap to `POST /api/call-tap`.
+  - `server.mjs` + `server/callTap.mjs` handle it: same-origin only, 20 taps per IP
+    per 10 minutes, a 512-byte body cap, a strict `cta` pattern, and unknown paths
+    logged as `(other)`.
+  - It logs one line per tap: `{"event":"call_tap","cta":"…","path":"…"}`. No
+    cookies; no IP or user agent is logged.
+  - Count taps in Railway's logs by filtering on `call_tap`. A `tel:` link without
+    `data-cta` reports its region: `untagged-navbar`, `untagged-footer` or
+    `untagged-page`.
+  - A site-wide cap of 120 taps a minute bounds log volume, even if someone
+    forges IP headers by hitting the Railway domain directly.
+  - Every `tel:` link now has its own `data-cta`, so the region fallback only
+    catches links added later without one.
+- **CSP enforced** (`Content-Security-Policy`, no longer report-only).
+  - A scan of every page at desktop and phone widths under the report-only
+    policy found one violation: Cloudflare Web Analytics, which Cloudflare
+    injects. Its script and beacon hosts are now allowed.
+  - Violations are reported to `POST /api/csp-report` (`server/cspReport.mjs`)
+    and logged as `csp_violation` lines: directive, blocked origin and path
+    (no query), page, disposition. Filter Railway's logs on `csp_violation`
+    after each deploy.
+  - `report-uri` only: with `report-to` also set, Chrome drops `report-uri`,
+    and Reporting API delivery never arrived in local testing.
+  - The sink needs a report content type (`application/csp-report`), logs at
+    most 3 reports per request, and logs `csp_reports_dropped` (a count) when
+    its rate limit refused reports. Treat "no `csp_violation` lines" as clean
+    only if there is no dropped line either.
+  - Before turning on a Cloudflare feature that injects inline scripts (Rocket
+    Loader, Zaraz, Bot Fight Mode JS detections), allow it in `server.mjs`.
+- **HSTS stays without `includeSubDomains`** (owner decision).
+  - Every subdomain in DNS served valid HTTPS through Cloudflare on
+    2026-12-08.
+  - Browsers keep the flag for a year, so a lapsed certificate on webmail or
+    cpanel would hard-fail.
+  - To add it, ramp `max-age` 300 → 86400 → 604800 → 31536000 in `server.mjs`
+    while watching certificates.
+- Both POST endpoints share `server/smallPost.mjs` and
+  `server/requestGuards.mjs`.
+  - The body cap returns 413 for chunked bodies too, and every refusal closes
+    the connection.
+  - The rate-limit key is `cf-connecting-ip` or the rightmost
+    `x-forwarded-for`, validated as an IP, with no zone IDs. IPv6 addresses are
+    grouped by /64.
+  - A client key is recorded only after the site-wide limit passes, so forged
+    addresses can't fill the table.
+  - Refused taps are logged as `call_taps_dropped`.
+  - The server drops requests whose headers take over 10 s, or whose body
+    takes over 15 s.
+- **Prices agree everywhere.** The lockout, tire-change and boost FAQs on the
+  service pages used to say "depends on the time of day". They now quote
+  `rates.ts`, with estimate wording and a calculator link.
+  - `/services` and `/locations` have a "what it costs" block
+    (`PriceSummary.tsx`), also built from `rates.ts`.
+  - The calculator's JSON-LD has a `Service` with `Offer`s from the same
+    constants (`src/content/priceSchema.ts`).
+- **Content:**
+  - The scrap page gained two FAQs (non-runners, written-off cars) and a
+    clearer "how much will you pay" answer. No price is published.
+  - Jump-start gained a battery-vs-alternator FAQ.
+  - The battery post cites Transport Canada's winter-vehicle page and has a
+    "Reviewed" line.
+  - Three accident-page H2s are now questions.
+- **Schema:** the About page node has `isPartOf`, `inLanguage` and `breadcrumb`.
+  `/contact` has visible breadcrumbs and a BreadcrumbList.
+  - `geo` stays at 4 decimals on purpose. The business publishes no street
+    address, and a more precise point would work against that.
+- **Tap targets:** under `(pointer: coarse)`, breadcrumb links, footer list
+  links, small pill buttons and `.tap-target` links are at least 44px tall.
+- **Navbar:** at 992–1199px the Home link is hidden (the brand links home) and
+  link margins are dropped, so the bar stays on one line.
+- **Files:** `blogPosts.ts` (945 lines) is now split:
+  - `blog/shared.ts`;
+  - `blog/postsPart1.ts`;
+  - `blog/postsPart2.ts`.
+  `BLOG_POSTS` keeps the same order.
 
 ## Off-site (unchanged, still worth doing)
 - Keep Google Business Profile NAP exactly matching the site; add real photos.

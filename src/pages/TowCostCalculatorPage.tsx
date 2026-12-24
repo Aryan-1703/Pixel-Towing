@@ -9,7 +9,7 @@ import { ACCIDENT_RECOVERY } from "../content/services";
 import { SERVICE_AREAS } from "../content/cities";
 import { BUSINESS, BUSINESS_REF, SITE_ORIGIN, absoluteUrl, paymentMethodsText } from "../content/site";
 import { AUTHOR } from "../content/author";
-import { IMAGES } from "../assets/images";
+import { IMAGES, IMAGE_SIZES, imgAttrs } from "../assets/images";
 import { TOW_COST_CALCULATOR_PATH } from "../content/routes";
 import { buildPriceServiceSchema } from "../content/priceSchema";
 import {
@@ -409,10 +409,7 @@ const GtaRates = () => (
 	<Card className="border-0 shadow-sm rounded-4 p-4 p-md-5 mb-4 bg-white">
 		<h2 className="h4 fw-bold mb-3">Towing rates across the GTA</h2>
 		<img
-			src={PAGE_IMAGE.src}
-			alt={PAGE_IMAGE.alt}
-			width={PAGE_IMAGE.width}
-			height={PAGE_IMAGE.height}
+			{...imgAttrs(PAGE_IMAGE, IMAGE_SIZES.contentColumn)}
 			className="img-fluid rounded-4 mb-4 w-100"
 			style={{ height: "auto" }}
 			loading="lazy"

@@ -16,7 +16,7 @@ import {
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
 import TowZoneNotice from "../components/TowZoneNotice";
-import { IMAGES } from "../assets/images";
+import { IMAGES, IMAGE_SIZES, imgAttrs } from "../assets/images";
 import { BUSINESS, BUSINESS_REF, DISPATCH_MESSAGE, absoluteUrl } from "../content/site";
 import { SERVICE_AREAS, areaServedSchema } from "../content/cities";
 import { TOW_COST_CALCULATOR_PATH } from "../content/routes";
@@ -187,7 +187,7 @@ const Hero = () => (
 						Available 24/7 — Brampton & GTA
 					</Badge>
 					<h1 className="display-4 fw-bold mb-4 lh-sm">
-						Accident Towing in Brampton and the GTA
+						Accident Towing in Brampton and the GTA{" "}
 						<br />
 						<span style={{ color: "#FBBF24" }}>We'll Tow It and Help With What's Next.</span>
 					</h1>
@@ -341,10 +341,7 @@ const RightsSection = () => (
 				</Col>
 				<Col lg={6}>
 					<img
-						src={IMAGES.flatbedTowing.src}
-						alt={IMAGES.flatbedTowing.alt}
-						width={IMAGES.flatbedTowing.width}
-						height={IMAGES.flatbedTowing.height}
+						{...imgAttrs(IMAGES.flatbedTowing, IMAGE_SIZES.halfColumn)}
 						className="img-fluid rounded-4 shadow-lg mb-4"
 						style={{ height: "auto" }}
 						loading="lazy"

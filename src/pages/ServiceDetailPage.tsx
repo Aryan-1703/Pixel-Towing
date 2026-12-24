@@ -11,6 +11,7 @@ import { SERVICE_AREAS, areaServedSchema } from "../content/cities";
 import { SERVICE_LINKS, isServiceSlug, servicePath, type ServiceSlug } from "../content/services";
 import { SERVICE_COPY, ROADLIFT_SERVICES, type ServiceCopy } from "../content/serviceCopy";
 import { renderInline } from "../utils/renderInline";
+import { IMAGE_SIZES, imgAttrs } from "../assets/images";
 
 /**
  * The hero image is the likely LCP element on desktop. React 18 has no
@@ -24,10 +25,7 @@ const ServiceIntro = ({ service }: { service: ServiceCopy }) => (
 		<Col lg={6} className="order-2 order-lg-1">
 			<Card className="border-0 shadow-lg overflow-hidden rounded-4">
 				<Card.Img
-					src={service.image.src}
-					alt={service.image.alt}
-					width={service.image.width}
-					height={service.image.height}
+					{...imgAttrs(service.image, IMAGE_SIZES.halfColumn)}
 					className="img-fluid"
 					loading="eager"
 					{...HIGH_FETCH_PRIORITY}

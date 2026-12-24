@@ -4,7 +4,7 @@ import { Phone, Shield, Truck, Star, ArrowRight, Wrench, Award, ShieldAlert, Map
 import SEO from "../components/SEO";
 import TowZoneNotice from "../components/TowZoneNotice";
 import { RoadLiftHeroLink, RoadLiftSection } from "../components/RoadLiftPromo";
-import { IMAGES } from "../assets/images";
+import { IMAGES, IMAGE_SIZES, imgAttrs } from "../assets/images";
 import { BUSINESS, DISPATCH_MESSAGE, SITE_ORIGIN, paymentMethodsText } from "../content/site";
 import { CITIES, CITY_SLUGS } from "../content/cities";
 import { ACCIDENT_RECOVERY, SERVICE_LINKS, SERVICE_SLUGS, servicePath } from "../content/services";
@@ -219,10 +219,7 @@ const ServicesSection = () => (
 						<Link to={service.link} className="text-decoration-none h-100 d-block">
 							<Card className="h-100 border-0 text-white text-center rounded-4 position-relative">
 								<Card.Img
-									src={service.image.src}
-									alt={service.image.alt}
-									width={service.image.width}
-									height={service.image.height}
+									{...imgAttrs(service.image, IMAGE_SIZES.homeCard)}
 									className="service-card-img rounded-4"
 									loading="lazy"
 								/>

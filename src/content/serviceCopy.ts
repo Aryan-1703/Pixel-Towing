@@ -509,7 +509,7 @@ const PRIVATE_PROPERTY_TOWING: ServiceCopy = {
 	metaDesc:
 		"Abandoned or unwanted vehicle on your property? We tow from private and commercial lots in Brampton and the GTA, free to the property. Call 647-673-9755.",
 	tagline: "A vehicle left on your property for days? Call us and we'll have it removed.",
-	image: IMAGES.flatbedTowing,
+	image: IMAGES.privatePropertySign,
 	icon: Building2,
 	alternateNames: [
 		"Abandoned vehicle removal",

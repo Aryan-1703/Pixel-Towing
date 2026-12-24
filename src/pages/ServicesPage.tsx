@@ -71,7 +71,7 @@ const SERVICE_CARDS: readonly ServiceCard[] = [
 	{
 		title: "Private & Commercial Property Towing",
 		description: "Abandoned or unwanted vehicle on your lot for days? We remove it at no cost to the property.",
-		image: IMAGES.flatbedTowing,
+		image: IMAGES.privatePropertySign,
 		link: servicePath("private-property-towing"),
 		anchor: SERVICE_LINKS["private-property-towing"].anchor,
 		icon: Building2,

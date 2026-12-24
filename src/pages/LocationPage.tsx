@@ -7,7 +7,7 @@ import Breadcrumbs from "../components/Breadcrumbs";
 import TowZoneNotice from "../components/TowZoneNotice";
 import NotFound from "./NotFound";
 import { RoadLiftCard } from "../components/RoadLiftPromo";
-import { IMAGES } from "../assets/images";
+import { IMAGES, IMAGE_SIZES, imgAttrs } from "../assets/images";
 import { BUSINESS, BUSINESS_REF, DISPATCH_MESSAGE, ROADLIFT, absoluteUrl } from "../content/site";
 import {
 	CITIES,
@@ -114,10 +114,7 @@ const CityFacts = ({ city }: { city: CityContent }) => {
 		<>
 			<Card className="border-0 shadow-sm rounded-4 overflow-hidden">
 				<Card.Img
-					src={IMAGES.flatbedTowing.src}
-					alt={IMAGES.flatbedTowing.alt}
-					width={IMAGES.flatbedTowing.width}
-					height={IMAGES.flatbedTowing.height}
+					{...imgAttrs(IMAGES.flatbedTowing, IMAGE_SIZES.halfColumn)}
 					loading="lazy"
 				/>
 			</Card>

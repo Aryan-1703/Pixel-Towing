@@ -347,6 +347,11 @@ Second audit: `pixeltowing.com-audit/2026-11-13/` (local only, not in git).
   - **After every deploy, purge the cache:** Caching → Configuration → Purge
     Everything. Without the purge, an edge copy of an old page can link to
     `/assets` files the deploy removed, for up to 6 minutes.
+- **www → apex in one hop** (2026-12-23). The Single Redirect "www to root (301),
+  http and https in one hop" matches `http*://www.pixeltowing.com/*` and sends it to
+  `https://pixeltowing.com/${2}`, keeping the query string. Single Redirects run
+  before Always Use HTTPS, so `http://www.` no longer goes through `https://www.`
+  first (it took two hops until then).
 - **Always Use HTTPS: on.** `http://` is redirected at the edge. This is safe
   because the SSL mode is Full, so Cloudflare reaches Railway over HTTPS.
 - **Minimum TLS: 1.2** (was 1.0).
@@ -365,6 +370,35 @@ Second audit: `pixeltowing.com-audit/2026-11-13/` (local only, not in git).
   - robots.txt is the site's own.
   - Crawler "unsuccessful" requests in AI Crawl Control are scanners probing
     `/.env` and `/.git` under bot user agents, and they get 404s.
+
+## Search Console baseline fixes (2026-12-23)
+Baseline: Search Console, last 3 months (2026-09-23 → 2026-12-22): 135 clicks, 26.2k
+impressions, 0.5% CTR, average position 11.4; all 32 sitemap URLs indexed. The full
+baseline (queries, pages, trend) stays off GitHub because this repo is public.
+- **TSSEA guide title** now leads with the term people search: "TSSEA Ontario:
+  Towing Rules & Your Rights". "tssea", "tssea ontario" and "tssea certificate"
+  had about 480 impressions at positions 8–10 and 0 clicks. The description now
+  names certificates, which the post already covers. `dateModified` is unchanged
+  (the article text didn't change).
+- **Responsive images:** `images.ts` gives photos wider than ~700px a 640px copy
+  (`*-640w.webp`) in `srcSet`; pages render photos with
+  `imgAttrs(image, IMAGE_SIZES.<slot>)`. Homepage cards now load a 36 KB file
+  instead of 101 KB (accident photo). A new or replaced large photo needs its own
+  640w copy.
+- **Favicons:** `/favicon.ico` (16/32/48), `/icon-192.png` and
+  `/apple-touch-icon.png` (180), all the truck emblem on black, since the
+  wordmark is unreadable at icon size. `/tow.jpg` stays the schema `logo`.
+- **Cache:** un-hashed images in `public/` (logo, favicons, share image) are
+  cached for a day (`max-age=86400, stale-while-revalidate=604800`) instead of an
+  hour. Text files keep an hour.
+- `/accident-recovery` H1: a space before the `<br />`, so text extractors no
+  longer read "the GTAWe'll".
+- Tests import `.ts` files directly, so they need Node 24 (`.node-version`);
+  on Node 20 two of them fail with `ERR_UNKNOWN_FILE_EXTENSION`.
+- [ ] After deploying: purge Cloudflare, `npm run indexnow`, then Search Console →
+      Request indexing for `/blog/ontario-towing-laws-driver-rights`.
+- [ ] Compare against the baseline after 4 weeks (late January 2027): TSSEA query
+      CTR, and clicks per week (17 a week after the November deploys).
 
 ## Off-site (unchanged, still worth doing)
 - Keep Google Business Profile NAP exactly matching the site; add real photos.

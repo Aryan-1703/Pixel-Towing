@@ -149,6 +149,14 @@ function resolveFile(pathname) {
  */
 const HTML_CACHE_CONTROL = "public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=60";
 
+/**
+ * Un-hashed images in public/ (logo, favicons, share image). They keep fixed
+ * names, so a day rather than a year: a replaced logo or share image shows up
+ * within a day without renaming the file.
+ */
+const ROOT_IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".svg", ".ico"]);
+const ROOT_IMAGE_CACHE_CONTROL = "public, max-age=86400, stale-while-revalidate=604800";
+
 function cacheControlFor(pathname, status) {
 	if (status === 200 && pathname.startsWith("/assets/")) {
 		return "public, max-age=31536000, immutable";
@@ -158,6 +166,9 @@ function cacheControlFor(pathname, status) {
 	}
 	if (extname(pathname) === "" || pathname.endsWith(".html")) {
 		return HTML_CACHE_CONTROL;
+	}
+	if (ROOT_IMAGE_EXTENSIONS.has(extname(pathname))) {
+		return ROOT_IMAGE_CACHE_CONTROL;
 	}
 	return "public, max-age=3600";
 }

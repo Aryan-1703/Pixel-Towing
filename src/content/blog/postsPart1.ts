@@ -98,9 +98,9 @@ This article is general information, not legal or insurance advice.
 	{
 		slug: "ontario-towing-laws-driver-rights",
 		title: "Ontario Towing Laws: Your Rights Under the TSSEA",
-		metaTitle: "Ontario Towing Laws & Your Rights (TSSEA) | Pixel Towing",
+		metaTitle: "TSSEA Ontario: Towing Rules & Your Rights | Pixel Towing",
 		excerpt:
-			"Ontario's TSSEA sets the rules every tow operator must follow — consent, maximum rates, invoices, payment and disclosure. Here's what they mean.",
+			"Ontario's TSSEA sets the rules every tow operator must follow — certificates, consent, maximum rates, invoices, payment and disclosure. Here's what they mean.",
 		category: "Ontario Law",
 		categoryColor: "primary",
 		datePublished: "2025-02-03",

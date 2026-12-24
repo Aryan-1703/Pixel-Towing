@@ -4,7 +4,7 @@ import { ShieldAlert, KeyRound, Wrench, Zap, Truck, Phone, Banknote, type Lucide
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
 import PriceSummary from "../components/PriceSummary";
-import { IMAGES, type SiteImage } from "../assets/images";
+import { IMAGES, type SiteImage, IMAGE_SIZES, imgAttrs } from "../assets/images";
 import { BUSINESS, DISPATCH_MESSAGE, absoluteUrl } from "../content/site";
 import { ACCIDENT_RECOVERY, SERVICE_LINKS, servicePath } from "../content/services";
 import { TOW_COST_CALCULATOR_PATH } from "../content/routes";
@@ -128,10 +128,7 @@ const ServicesPage = () => {
 							<Col key={s.link}>
 								<Card className="h-100 shadow-sm border-0">
 									<Card.Img
-										src={s.image.src}
-										alt={s.image.alt}
-										width={s.image.width}
-										height={s.image.height}
+										{...imgAttrs(s.image, IMAGE_SIZES.serviceCard)}
 										style={{ height: 200, objectFit: "cover" }}
 										loading="lazy"
 									/>

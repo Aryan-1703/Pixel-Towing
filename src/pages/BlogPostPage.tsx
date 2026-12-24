@@ -14,11 +14,11 @@ import {
 	type BlogSlug,
 } from "../content/blogPosts";
 import { BLOG_IMAGES } from "../content/blogImages";
-import type { SiteImage } from "../assets/images";
 import { AUTHOR } from "../content/author";
 import { BUSINESS, BUSINESS_REF, DISPATCH_MESSAGE, absoluteUrl } from "../content/site";
 import { SERVICE_SLUGS, SERVICE_LINKS, ACCIDENT_RECOVERY, servicePath } from "../content/services";
 import { renderInline } from "../utils/renderInline";
+import { IMAGE_SIZES, imgAttrs, type SiteImage } from "../assets/images";
 
 const LIST_MARKER = "- ";
 
@@ -135,10 +135,7 @@ const ArticleBody = ({ content, image }: { content: string; image: SiteImage }) 
 		<Card className="border-0 shadow-sm rounded-4 p-4 p-md-5 mb-5 bg-white">
 			{renderContent(answer)}
 			<img
-				src={image.src}
-				alt={image.alt}
-				width={image.width}
-				height={image.height}
+				{...imgAttrs(image, IMAGE_SIZES.contentColumn)}
 				className="img-fluid rounded-4 shadow-sm my-4 w-100"
 				style={{ height: "auto" }}
 				loading="lazy"

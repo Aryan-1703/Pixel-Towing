@@ -400,6 +400,17 @@ baseline (queries, pages, trend) stays off GitHub because this repo is public.
 - [ ] Compare against the baseline after 4 weeks (late January 2027): TSSEA query
       CTR, and clicks per week (17 a week after the November deploys).
 
+## Private and commercial property towing page (2026-12-24)
+- New service page `/services/private-property-towing`, targeting "private property
+  towing", "commercial property towing" and "abandoned vehicle removal" in Brampton.
+  Linked from `/services`, the footer, `/about`, city pages and the TSSEA guide.
+- Process confirmed by the owner: only vehicles left a couple of days or more (no
+  immediate removals); local police are contacted for a badge number and told where the
+  vehicle is going; free to the property.
+- [ ] After deploying: purge Cloudflare, `npm run indexnow`, then Search Console →
+      resubmit `sitemap.xml` and request indexing for the new page.
+- [ ] Google Business Profile → Services: add "Private property towing", linked to the page.
+
 ## Off-site (unchanged, still worth doing)
 - Keep Google Business Profile NAP exactly matching the site; add real photos.
 - Respond to reviews; ask satisfied customers to review via `/review`.

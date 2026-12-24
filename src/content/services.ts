@@ -12,6 +12,7 @@ export const SERVICE_SLUGS = [
 	"jump-start",
 	"vehicle-transport",
 	"scrap-car-removal",
+	"private-property-towing",
 ] as const;
 
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
@@ -63,6 +64,13 @@ export const SERVICE_LINKS: Record<ServiceSlug, ServiceLink> = {
 		summary:
 			"Scrap car removal with free towing, an upfront cash offer based on the vehicle, and help with the ownership paperwork.",
 		lastmod: "2026-12-08",
+	},
+	"private-property-towing": {
+		label: "Private Property Towing",
+		anchor: "Private and commercial property towing",
+		summary:
+			"Removal of abandoned and unwanted vehicles from private and commercial property at the property owner's request, for vehicles left a couple of days or more (no immediate removals). We contact local police before towing, and the property pays nothing: towing and storage are charged to the vehicle's owner.",
+		lastmod: "2026-12-24",
 	},
 };
 

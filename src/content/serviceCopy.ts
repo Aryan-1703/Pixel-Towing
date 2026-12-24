@@ -6,9 +6,10 @@
  * must match what the owner has confirmed (see src/SEO-UPDATE-NOTES.md): no
  * invented response times, prices, equipment or guarantees.
  */
-import { KeyRound, Wrench, Zap, Truck, type LucideIcon } from "lucide-react";
+import { KeyRound, Wrench, Zap, Truck, Building2, type LucideIcon } from "lucide-react";
 import { IMAGES, type SiteImage } from "../assets/images";
 import type { ServiceSlug } from "./services";
+import { BUSINESS } from "./site";
 import { TOW_COST_CALCULATOR_PATH } from "./routes";
 import {
 	BOOST_RATE,
@@ -487,10 +488,122 @@ const SCRAP: ServiceCopy = {
 	],
 };
 
+/*
+ * Rules on this page come from the cities' own documents (read 2026-12-24):
+ * Brampton By-law 93-93 s. 46, Toronto Municipal Code ch. 915, Mississauga's
+ * private property parking page and the TSSEA FAQ Brampton hosts. How we work
+ * (only vehicles left a couple of days or more, police contacted for a badge number
+ * and told the destination, free to the property) is from the owner.
+ */
+const BRAMPTON_PARKING_BYLAW = "https://www.brampton.ca/EN/City-Hall/Bylaws/Traffic%20ByLaws/9393TXT.pdf";
+const BRAMPTON_ENFORCEMENT_AGENCIES =
+	"https://www.brampton.ca/EN/residents/By-Law-Enforcement/Pages/Private-Property-Enforcement-Agencies.aspx";
+const MISSISSAUGA_PRIVATE_PARKING =
+	"https://www.mississauga.ca/services-and-programs/transportation-and-streets/parking/parking-complaints-and-offences/parking-enforcement-on-private-property/";
+const TORONTO_PRIVATE_PARKING_CODE = "https://www.toronto.ca/legdocs/municode/1184_915.pdf";
+const TSSEA_FAQ = "https://www.brampton.ca/EN/Business/Licensing/Documents/TSSEA%20FAQ%20February%202024.pdf";
+
+const PRIVATE_PROPERTY_TOWING: ServiceCopy = {
+	title: "Private & Commercial Property Towing in Brampton",
+	metaTitle: "Private & Commercial Property Towing Brampton | Pixel Towing",
+	metaDesc:
+		"Abandoned or unwanted vehicle on your property? We tow from private and commercial lots in Brampton and the GTA, free to the property. Call 647-673-9755.",
+	tagline: "A vehicle left on your property for days? Call us and we'll have it removed.",
+	image: IMAGES.flatbedTowing,
+	icon: Building2,
+	alternateNames: [
+		"Abandoned vehicle removal",
+		"Unauthorized vehicle removal",
+		"Commercial property towing",
+		"Parking lot towing",
+	],
+	details: [
+		"Pixel Towing removes **abandoned and unwanted vehicles** from private and commercial property in Brampton and the GTA. If you own or manage the property and want the vehicle gone, call us.",
+		"**This service is for vehicles that have been left for a couple of days or more.** We don't do immediate removals, such as a car that parked an hour ago and that you want gone before the driver gets back.",
+		"**We contact local police before we tow.** We get an officer's badge number and tell them where we're taking the vehicle.",
+		"**There's no charge to the property.** Towing and storage are charged to the vehicle's owner.",
+	],
+	sections: [
+		{
+			heading: "Which Properties Do You Tow From?",
+			paragraphs: [
+				"**Commercial property:** plazas, offices, warehouses, industrial yards and business parking lots.",
+				"**Private and residential property:** driveways, private lots, and condo or apartment parking.",
+				"The request has to come from the property's owner, or from someone who manages it for them. For underground parking, tell us the posted height limit when you call.",
+			],
+		},
+		{
+			heading: "How Does Abandoned Vehicle Removal Work?",
+			paragraphs: [
+				"**1. Call us.** Give us the property's address, the vehicle's make, colour and licence plate, and roughly how long it has been there.",
+				"**2. We contact local police.** We report the vehicle, get the officer's badge number and tell them where it's going. If police or the city require a ticket or tow card first, that has to be done before we tow.",
+				"**3. We tow the vehicle.** It goes to the location we gave police, so its owner can find out where it is.",
+				"**4. The vehicle's owner pays.** Towing and storage charges go to them, not to the property.",
+			],
+		},
+		{
+			heading: "What Are the Rules in Brampton?",
+			paragraphs: [
+				`Brampton's [Traffic and Parking By-law 93-93](${BRAMPTON_PARKING_BYLAW}) prohibits parking on private property without the consent of the owner or occupant. A municipal law enforcement officer who finds a vehicle parked that way may have it moved and stored at the vehicle owner's expense.`,
+				"Signs help. Where signs state the parking conditions or prohibit parking, the by-law treats a vehicle parked contrary to them as parked without consent.",
+				`For cars that need dealing with the same day, the City publishes a [list of agencies authorized to enforce parking on private property](${BRAMPTON_ENFORCEMENT_AGENCIES}), which property owners can hire.`,
+			],
+		},
+		{
+			heading: "Are the Rules Different in Mississauga and Toronto?",
+			paragraphs: [
+				`Yes. **Mississauga** requires the property owner to [file an authorization with the City](${MISSISSAUGA_PRIVATE_PARKING}) before asking it to enforce parking, and staff check the property's signs first.`,
+				`**Toronto, including Etobicoke**, requires a penalty notice, a Toronto Police Service tow card and proper signs before a tow without the vehicle owner's consent. See [Toronto Municipal Code Chapter 915](${TORONTO_PRIVATE_PARKING_CODE}).`,
+				"Rules can change, so check with your municipality. This page is general information, not legal advice.",
+			],
+		},
+	],
+	features: [
+		"Private and commercial property",
+		"Vehicles left for a couple of days or more",
+		"Local police contacted before we tow",
+		"No towing charge to the property",
+	],
+	faqs: [
+		{
+			question: "Can you tow a car that just parked on my property?",
+			answer:
+				"No. We don't do immediate removals. If a car has been there for an hour or an afternoon, contact your city's parking enforcement (311 in Brampton or Mississauga). Call us when a vehicle has been left for a couple of days or more.",
+		},
+		{
+			question: "How much does it cost the property owner?",
+			answer: "Nothing. Towing and storage are charged to the vehicle's owner.",
+		},
+		{
+			question: "Do you tow from commercial property?",
+			answer:
+				"Yes. We tow from commercial property such as plazas, offices, warehouses and business lots, as well as private and residential property. The owner or manager of the property has to ask for the vehicle to be removed.",
+		},
+		{
+			question: "Why do you contact the police first?",
+			answer: `So there's a record of the tow and of where the vehicle went, and its owner doesn't have to assume it was stolen. Ontario also requires consent for a tow unless police or another person with authority direct it, as the province's [towing FAQ](${TSSEA_FAQ}) explains.`,
+		},
+		{
+			question: "Someone abandoned a car in my driveway. Can you remove it?",
+			answer: `Yes, if it's your property and the car has been there for a couple of days or more. Call ${BUSINESS.phoneDisplay} with the address and the licence plate. Don't move or damage the vehicle yourself.`,
+		},
+		{
+			question: "My car was towed from a private lot. How do I get it back?",
+			answer: `If you think we have it, call ${BUSINESS.phoneDisplay} with your licence plate number and where you were parked. You can also ask local police, because we tell them where each vehicle is going. You're entitled to an itemized invoice before you pay. Read more about [your towing rights in Ontario](/blog/ontario-towing-laws-driver-rights).`,
+		},
+		{
+			question: "The unwanted vehicle is my own. Can you take it?",
+			answer:
+				"Yes, and that's simpler. If you own the vehicle, see [scrap car removal](/services/scrap-car-removal) for a cash offer and free towing, or [flatbed towing](/services/vehicle-transport) to move it somewhere else.",
+		},
+	],
+};
+
 export const SERVICE_COPY: Record<ServiceSlug, ServiceCopy> = {
 	lockout: LOCKOUT,
 	"tire-change": TIRE_CHANGE,
 	"jump-start": JUMP_START,
 	"vehicle-transport": FLATBED,
 	"scrap-car-removal": SCRAP,
+	"private-property-towing": PRIVATE_PROPERTY_TOWING,
 };

@@ -1,6 +1,6 @@
 import { Container, Row, Col, Card, Button, Accordion } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { ShieldAlert, KeyRound, Wrench, Zap, Truck, Phone, Banknote, type LucideIcon } from "lucide-react";
+import { ShieldAlert, KeyRound, Wrench, Zap, Truck, Phone, Banknote, Building2, type LucideIcon } from "lucide-react";
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
 import PriceSummary from "../components/PriceSummary";
@@ -68,6 +68,14 @@ const SERVICE_CARDS: readonly ServiceCard[] = [
 		anchor: SERVICE_LINKS["scrap-car-removal"].anchor,
 		icon: Banknote,
 	},
+	{
+		title: "Private & Commercial Property Towing",
+		description: "Abandoned or unwanted vehicle on your lot for days? We remove it at no cost to the property.",
+		image: IMAGES.flatbedTowing,
+		link: servicePath("private-property-towing"),
+		anchor: SERVICE_LINKS["private-property-towing"].anchor,
+		icon: Building2,
+	},
 ];
 
 // Fixed backgrounds are janky (and ignored by iOS) on phones — desktop only.
@@ -118,7 +126,7 @@ const ServicesPage = () => {
 							<p className="lead text-secondary mb-0">
 								Pixel Towing is a Brampton tow company. We handle accident towing, flatbed towing
 								for AWD, 4WD, luxury and low-clearance vehicles, car lockouts, battery boosts, flat
-								tire changes and scrap car removal, with dispatch around the clock. Pick a service
+								tire changes, scrap car removal and private property towing, with dispatch around the clock. Pick a service
 								below for how it works and what to expect, or call and tell dispatch what happened.
 							</p>
 						</Col>

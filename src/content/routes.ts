@@ -36,7 +36,7 @@ const laterDate = (a: string, b: string): string => (a > b ? a : b);
 
 const STATIC_ROUTES: readonly SiteRoute[] = [
 	{ path: "/", indexable: true, lastmod: "2026-11-15" },
-	{ path: "/services", indexable: true, lastmod: "2026-12-08" },
+	{ path: "/services", indexable: true, lastmod: "2026-12-24" },
 	{ path: "/accident-recovery", indexable: true, lastmod: "2026-12-08" },
 	{ path: "/locations", indexable: true, lastmod: "2026-12-08" },
 	{ path: "/blog", indexable: true, lastmod: "2026-11-13" },

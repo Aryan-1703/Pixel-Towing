@@ -126,7 +126,7 @@ Outside the restricted highway tow zones, you have the right to:
 - Choose where the vehicle is taken
 - Give — or refuse — written consent before the tow
 
-**Police-ordered tows are different.** Ontario's consent rule applies unless police or another authorized official initiate the tow — for example, if your car is parked illegally. See [Ontario: know your rights when getting a tow](${SOURCES.ontarioTowRights}).
+**Police-ordered tows are different.** Ontario's consent rule applies unless police or another authorized official initiate the tow — for example, if your car is parked illegally. See [Ontario: know your rights when getting a tow](${SOURCES.ontarioTowRights}). If you own the property and a vehicle has been left there, see [private and commercial property towing](/services/private-property-towing).
 
 **Restricted tow zones are the other exception.** Sections of Highways 400, 401, 403, 404, 409, 410 and 427 and the QEW are in Ontario's [Tow Zone Program](${SOURCES.ontarioTowZones}), where only the ministry's contracted operator can tow vehicles off the highway. Once your vehicle is outside the zone, you can choose the next tow company and destination unless police direct otherwise.
 

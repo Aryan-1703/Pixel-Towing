@@ -16,6 +16,8 @@ import batteryBoost from "./battery-boost-brampton.webp";
 import carLockout from "./car-lockout-service-brampton.webp";
 import scrapCarRemoval from "./scrap-car-removal-brampton.webp";
 import scrapCarRemoval640 from "./scrap-car-removal-brampton-640w.webp";
+import privatePropertySign from "./private-property-parking-sign.webp";
+import privatePropertySign640 from "./private-property-parking-sign-640w.webp";
 
 export interface SiteImage {
 	src: string;
@@ -65,6 +67,13 @@ export const IMAGES = {
 		width: 960,
 		height: 540,
 		alt: "Old car being removed for scrap",
+	},
+	privatePropertySign: {
+		src: privatePropertySign,
+		srcSet: `${privatePropertySign640} 640w, ${privatePropertySign} 1200w`,
+		width: 1200,
+		height: 800,
+		alt: "Private property sign in a parking lot reading: no unauthorized parking",
 	},
 } as const satisfies Record<string, SiteImage>;
 

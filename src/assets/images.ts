@@ -18,6 +18,8 @@ import scrapCarRemoval from "./scrap-car-removal-brampton.webp";
 import scrapCarRemoval640 from "./scrap-car-removal-brampton-640w.webp";
 import privatePropertySign from "./private-property-parking-sign.webp";
 import privatePropertySign640 from "./private-property-parking-sign-640w.webp";
+import lostKeyFob from "./lost-car-key-fob.webp";
+import lostKeyFob640 from "./lost-car-key-fob-640w.webp";
 
 export interface SiteImage {
 	src: string;
@@ -74,6 +76,13 @@ export const IMAGES = {
 		width: 1200,
 		height: 800,
 		alt: "Private property sign in a parking lot reading: no unauthorized parking",
+	},
+	lostKeyFob: {
+		src: lostKeyFob,
+		srcSet: `${lostKeyFob640} 640w, ${lostKeyFob} 1200w`,
+		width: 1200,
+		height: 800,
+		alt: "Illustration of a car key fob lost in the snow, with footprints leading to a parked car",
 	},
 } as const satisfies Record<string, SiteImage>;
 

@@ -417,7 +417,7 @@ A lockout service opens the car when the key is inside it. If the key is **lost,
 			name: "CarHub Automotive Group",
 			url: "https://carhub.ca",
 			disclosure:
-				"Guest post written by CarHub Automotive Group and edited by Pixel Towing, published as part of a cross-promotion between the two businesses.",
+				"Guest post by our promotional partner, CarHub Automotive Group. Edited by Pixel Towing.",
 		},
 		content: `
 Locking your keys in the car is stressful. Losing your only key fob is worse: there's no spare to grab from the kitchen drawer, and opening the door won't get a modern car started. You'll need a replacement fob programmed by a dealer or an automotive locksmith who works on your make.

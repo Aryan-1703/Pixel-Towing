@@ -16,4 +16,5 @@ export const BLOG_IMAGES: Record<BlogSlug, SiteImage> = {
 	"deductible-waived-collision-repair-brampton": IMAGES.accidentTowing,
 	"collision-repair-rental-car-brampton": IMAGES.flatbedTowing,
 	"locked-keys-in-car-what-to-do": IMAGES.carLockout,
+	"lost-only-car-key-fob-gta": IMAGES.flatbedTowing,
 };

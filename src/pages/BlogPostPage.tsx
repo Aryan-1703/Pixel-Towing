@@ -84,8 +84,11 @@ type Post = (typeof BLOG_POSTS)[number];
 
 const dateModifiedOf = (post: Post) => ("dateModified" in post ? post.dateModified : undefined);
 
+const contributorOf = (post: Post) => ("contributor" in post ? post.contributor : undefined);
+
 const buildArticleSchema = (post: Post, pageUrl: string, image: SiteImage) => {
 	const dateModified = dateModifiedOf(post);
+	const contributor = contributorOf(post);
 	return {
 		"@context": "https://schema.org",
 		"@type": "BlogPosting",
@@ -94,7 +97,9 @@ const buildArticleSchema = (post: Post, pageUrl: string, image: SiteImage) => {
 		description: post.excerpt,
 		image: [absoluteUrl(image.src)],
 		// Same @id as the Person on /about and the business founder, so it's one entity.
-		author: { "@type": "Person", "@id": AUTHOR.schemaId, name: AUTHOR.name, url: AUTHOR.url },
+		author: contributor
+			? { "@type": "Organization", name: contributor.name, url: contributor.url }
+			: { "@type": "Person", "@id": AUTHOR.schemaId, name: AUTHOR.name, url: AUTHOR.url },
 		publisher: BUSINESS_REF,
 		datePublished: post.datePublished,
 		...(dateModified ? { dateModified } : {}),
@@ -104,6 +109,7 @@ const buildArticleSchema = (post: Post, pageUrl: string, image: SiteImage) => {
 
 const ArticleHeader = ({ post }: { post: Post }) => {
 	const dateModified = dateModifiedOf(post);
+	const contributor = contributorOf(post);
 	const reviewedNote = "reviewedNote" in post ? post.reviewedNote : undefined;
 	return (
 		<>
@@ -120,10 +126,15 @@ const ArticleHeader = ({ post }: { post: Post }) => {
 				<span className="d-flex align-items-center gap-1">
 					<Clock size={14} /> {formatReadTime(post.content)}
 				</span>
-				<span>
-					By <Link to="/about" className="text-muted">{AUTHOR.name}</Link> — Pixel Towing, {AUTHOR.location}
-				</span>
+				{contributor ? (
+					<span>By {contributor.name} (guest post)</span>
+				) : (
+					<span>
+						By <Link to="/about" className="text-muted">{AUTHOR.name}</Link> — Pixel Towing, {AUTHOR.location}
+					</span>
+				)}
 			</div>
+			{contributor && <p className="text-muted small fst-italic mb-4">{contributor.disclosure}</p>}
 			{reviewedNote && <p className="text-muted small fst-italic mb-4">{reviewedNote}</p>}
 		</>
 	);
@@ -161,6 +172,10 @@ const CTA_BY_SLUG: Partial<Record<BlogSlug, CtaCopy>> = {
 	"locked-keys-in-car-what-to-do": {
 		heading: "Locked Out in Brampton or the GTA?",
 		service: { to: servicePath("lockout"), label: SERVICE_LINKS.lockout.anchor },
+	},
+	"lost-only-car-key-fob-gta": {
+		heading: "Lost Your Only Key and Need a Tow?",
+		service: { to: servicePath("vehicle-transport"), label: SERVICE_LINKS["vehicle-transport"].anchor },
 	},
 	"dead-battery-vs-bad-alternator": {
 		heading: "Need a Battery Boost?",

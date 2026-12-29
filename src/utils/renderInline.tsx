@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 const INLINE_TOKEN = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
-const LINK_TOKEN = /^\[([^\]]+)\]\(([^)]+)\)$/;
+const LINK_TOKEN = /^\[([^\]]+)\]\(([^)\s]+)(?: "(sponsored)")?\)$/;
 const BOLD_TOKEN = /^\*\*([^*]+)\*\*$/;
 
 /**
@@ -10,7 +10,9 @@ const BOLD_TOKEN = /^\*\*([^*]+)\*\*$/;
  *
  * Site-relative links ("/services/lockout") become client-side <Link>s, so
  * they are real crawlable anchors in the prerendered HTML. External links
- * open in a new tab so official sources open cleanly.
+ * open in a new tab so official sources open cleanly. Links that are part of a
+ * paid or swapped arrangement must be written [text](url "sponsored"), which
+ * adds rel="sponsored" as Google's link policy asks.
  */
 export const renderInline = (text: string, keyPrefix: string): ReactNode[] =>
 	text
@@ -28,8 +30,9 @@ export const renderInline = (text: string, keyPrefix: string): ReactNode[] =>
 			}
 			if (link) {
 				const isExternal = link[2].startsWith("http");
+				const rel = link[3] ? `${link[3]} noopener noreferrer` : "noopener noreferrer";
 				return (
-					<a key={key} href={link[2]} {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+					<a key={key} href={link[2]} {...(isExternal ? { target: "_blank", rel } : {})}>
 						{link[1]}
 					</a>
 				);

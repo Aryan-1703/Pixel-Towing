@@ -69,8 +69,13 @@ export const RELATED_POSTS: Record<BlogSlug, readonly BlogSlug[]> = {
 		"total-loss-vehicle-ontario-guide",
 	],
 	"locked-keys-in-car-what-to-do": [
+		"lost-only-car-key-fob-gta",
 		"dead-battery-vs-bad-alternator",
-		"how-to-avoid-predatory-towing-gta",
+		"ontario-towing-laws-driver-rights",
+	],
+	"lost-only-car-key-fob-gta": [
+		"locked-keys-in-car-what-to-do",
+		"dead-battery-vs-bad-alternator",
 		"ontario-towing-laws-driver-rights",
 	],
 };

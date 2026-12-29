@@ -7,6 +7,14 @@
  */
 import { ACCIDENT_TOW_RATE, formatCad } from "../rates";
 
+/** An outside business that wrote a guest post; it replaces the owner in the byline and Article schema. */
+export interface Contributor {
+	name: string;
+	url: string;
+	/** Shown under the byline, so readers know about the arrangement. */
+	disclosure: string;
+}
+
 export interface BlogPost {
 	slug: string;
 	title: string;
@@ -17,6 +25,7 @@ export interface BlogPost {
 	datePublished: string;
 	dateModified?: string;
 	reviewedNote?: string;
+	contributor?: Contributor;
 	content: string;
 }
 

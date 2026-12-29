@@ -1,5 +1,5 @@
 /**
- * Blog posts 6–10 of the blog list.
+ * Blog posts 6–11 of the blog list.
  * Split from ../blogPosts.ts only to keep files under 800 lines: BLOG_POSTS
  * there joins the parts in order, which is the order of the blog list and the
  * sitemap. Only change dateModified when the article content actually changes.
@@ -347,7 +347,7 @@ This article is general information, not insurance advice.
 		category: "Car Tips",
 		categoryColor: "success",
 		datePublished: "2026-10-11",
-		dateModified: "2026-10-11",
+		dateModified: "2026-12-29",
 		content: `
 ## Locked Out of Your Car? Start Here
 
@@ -391,7 +391,7 @@ Most push-to-start cars try to stop you locking the fob inside, but a weak fob b
 
 ## When You Need a Locksmith Instead
 
-A lockout service opens the car when the key is inside it. If the key is **lost, broken, or won't start the car**, you'll need a new key cut and programmed by a dealer or automotive locksmith. A tow to the dealer or locksmith is often the fastest way to get that done.
+A lockout service opens the car when the key is inside it. If the key is **lost, broken, or won't start the car**, you'll need a new key cut and programmed by a dealer or automotive locksmith. A tow to the dealer or locksmith is often the fastest way to get that done. Our guide to [losing your only key fob](/blog/lost-only-car-key-fob-gta) explains what a dealer asks for.
 
 ## How To Avoid the Next Lockout
 
@@ -402,6 +402,92 @@ A lockout service opens the car when the key is inside it. If the key is **lost,
 ---
 
 **Locked out in Brampton, Mississauga or the GTA? Our [24/7 car lockout service](/services/lockout) can help — call 647-673-9755.**
+    `,
+	},
+	{
+		slug: "lost-only-car-key-fob-gta",
+		title: "Lost Your Only Car Key Fob in the GTA? Here's What Happens Next",
+		metaTitle: "Lost Your Only Car Key Fob in the GTA? | Pixel Towing",
+		excerpt:
+			"Lost your only car key fob? What a dealer asks for, how a replacement is programmed, and how to get the car there when you have no working key.",
+		category: "Car Tips",
+		categoryColor: "success",
+		datePublished: "2026-12-29",
+		contributor: {
+			name: "CarHub Automotive Group",
+			url: "https://carhub.ca",
+			disclosure:
+				"Guest post written by CarHub Automotive Group and edited by Pixel Towing, published as part of a cross-promotion between the two businesses.",
+		},
+		content: `
+Locking your keys in the car is stressful. Losing your only key fob is worse: there's no spare to grab from the kitchen drawer, and opening the door won't get a modern car started. You'll need a replacement fob programmed by a dealer or an automotive locksmith who works on your make.
+
+If it happens to you somewhere in the GTA, here's what to expect and how to get back on the road with as little hassle as possible. (Keys still inside the car? Read [what to do when your keys are locked in the car](/blog/locked-keys-in-car-what-to-do) instead.)
+
+## First, Make Sure It's Really Gone
+
+Retrace your steps before you plan a replacement: coat pockets, gym bags, the last store you visited, and the lost-and-found at work or on transit. If your vehicle has a connected-services app, check whether it can lock the car or show its last location while you look.
+
+If the fob is truly lost, lock the vehicle if you can and keep it somewhere safe. A missing fob is a security risk until it's removed from your vehicle's memory.
+
+## Why a Lost Fob Is Harder Than a Lost Key
+
+Most vehicles from the last 20 years use a transponder key or smart fob. It carries a coded chip that has to match your vehicle's immobilizer. Without that match, the engine won't start, even with a perfectly cut key blade.
+
+That means a replacement has two parts:
+
+- **Getting the right fob** for your vehicle's make, model and year
+- **Programming it** so your vehicle recognizes it, and erasing the lost one so it can no longer be used
+
+## What a Dealer Will Ask For
+
+A new fob can start your car, so a dealership has to confirm you own the vehicle before it makes one. Bring:
+
+- **Your vehicle ownership or registration**, with the VIN (vehicle identification number)
+- **Government-issued photo ID** that matches the name on the ownership
+- **The vehicle itself**, in most cases, since programming is done with the vehicle on site
+
+If the vehicle is leased or financed, the ownership may list the lender too. Bring what you have, and call ahead to ask what your dealer needs.
+
+## How the Replacement Gets Programmed
+
+At the dealership, the service team typically:
+
+- Confirms ownership and looks up your vehicle by VIN
+- Orders or pulls the correct fob and, if it has a blade, cuts the key by code
+- Connects a diagnostic tool to your vehicle and programs the new fob to the immobilizer
+- Removes the lost fob from the system, so it won't start your vehicle if someone finds it
+
+Timing depends on whether the fob is in stock. Ask about parts availability when you book.
+
+## Getting the Car to the Dealer With No Key
+
+This is the step most drivers don't plan for. With no working fob, you usually can't drive to the dealership, so the vehicle needs a tow. A [flatbed tow](/services/vehicle-transport) carries the car with its wheels off the road.
+
+When you call, tell the operator:
+
+- That there's no key, so they bring the right equipment for a vehicle that may be locked and in park
+- Your vehicle's make and model, and whether it's all-wheel drive
+- Which dealership it's going to, and that you've booked a key replacement
+
+Call the dealer's service department first, so they expect the vehicle and know the key is missing. You can estimate the tow with our [tow cost calculator](/tow-cost-calculator).
+
+## Prevent It From Happening Again
+
+- **Get a spare made now.** Programming a second fob while you still have one working is usually simpler than replacing your only one.
+- **Keep the spare at home**, not in the vehicle.
+- **Write down your VIN** and keep a photo of your ownership on your phone.
+- **Save a 24/7 towing number** in your contacts before you need it.
+
+## Need a Replacement Fob?
+
+CarHub Automotive Group's service department replaces and programs key fobs for Chrysler, Jeep, Dodge, Ram and Fiat vehicles. Contact [CarHub](https://carhub.ca "sponsored") to check parts availability and book a time.
+
+CarHub Automotive Group runs CarHub North York Chrysler (7200 Yonge St., Thornhill) and CarHub Caledon Chrysler (12435 Hwy 50, Bolton).
+
+---
+
+**No working key and need the car brought in? Pixel Towing runs 24/7 across Brampton and the GTA. Call 647-673-9755.**
     `,
 	},
 ] as const satisfies readonly BlogPost[];
